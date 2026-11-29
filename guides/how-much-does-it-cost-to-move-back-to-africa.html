@@ -202,5 +202,30 @@ src="https://www.facebook.com/tr?id=1704784206779963&ev=PageView&noscript=1"
     <p class="small">The guides and workbooks on this site are general information, not legal, tax, immigration or financial advice. &copy; 2026 Move Back to Africa.</p>
   </div>
 </footer>
+<script>
+(function () {
+  var slug = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "").replace(/\//g, "-") || "home";
+  document.querySelectorAll('a[href*="stan.store"]').forEach(function (a) {
+    var product = "stan";
+    try {
+      var u = new URL(a.href);
+      var parts = u.pathname.split("/").filter(Boolean);
+      if (parts.length) product = parts[parts.length - 1];
+      if (!u.searchParams.has("utm_source")) {
+        u.searchParams.set("utm_source", "movebacktoafrica");
+        u.searchParams.set("utm_medium", "website");
+        u.searchParams.set("utm_campaign", slug);
+        u.searchParams.set("utm_content", product);
+        a.href = u.toString();
+      }
+    } catch (e) {}
+    a.addEventListener("click", function () {
+      if (typeof fbq === "function") {
+        fbq("trackCustom", "StanClick", { page: slug, product: product });
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>

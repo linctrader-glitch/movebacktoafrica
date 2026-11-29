@@ -16,6 +16,33 @@ MARK = """<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="3
 <path d="M17 5 29 17 17 29 5 17Z" fill="#E3A72F"/><path d="M17 11 23 17 17 23 11 17Z" fill="#1D2B64"/>
 <rect x="15.5" y="15.5" width="3" height="3" fill="#2E6B45"/></svg>"""
 
+STAN_TRACK = r"""<script>
+(function () {
+  var slug = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "").replace(/\//g, "-") || "home";
+  document.querySelectorAll('a[href*="stan.store"]').forEach(function (a) {
+    var product = "stan";
+    try {
+      var u = new URL(a.href);
+      var parts = u.pathname.split("/").filter(Boolean);
+      if (parts.length) product = parts[parts.length - 1];
+      if (!u.searchParams.has("utm_source")) {
+        u.searchParams.set("utm_source", "movebacktoafrica");
+        u.searchParams.set("utm_medium", "website");
+        u.searchParams.set("utm_campaign", slug);
+        u.searchParams.set("utm_content", product);
+        a.href = u.toString();
+      }
+    } catch (e) {}
+    a.addEventListener("click", function () {
+      if (typeof fbq === "function") {
+        fbq("trackCustom", "StanClick", { page: slug, product: product });
+      }
+    });
+  });
+})();
+</script>
+"""
+
 PIXEL = """<!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -133,7 +160,7 @@ def page(path, title, description, body, current=None, jsonld=None, image="img/c
     <p class="small">The guides and workbooks on this site are general information, not legal, tax, immigration or financial advice. &copy; 2026 Move Back to Africa.</p>
   </div>
 </footer>
-</body>
+{STAN_TRACK}</body>
 </html>
 """
     html = responsive(html)
