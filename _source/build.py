@@ -11,6 +11,7 @@ WORKBOOK = "https://stan.store/buildwithada/p/how-to-move-back-to-africa"
 TIKTOK = "https://www.tiktok.com/@build.withada"
 INSTA = "https://www.instagram.com/build.withada/"
 FACEBOOK = "https://www.facebook.com/buildwithada/"
+SKILLFINDER = "https://theskillfinder.netlify.app/?utm_source=movebacktoafrica&amp;utm_medium=website"
 
 MARK = """<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#1D2B64"/>
 <path d="M17 5 29 17 17 29 5 17Z" fill="#E3A72F"/><path d="M17 11 23 17 17 23 11 17Z" fill="#1D2B64"/>
@@ -64,8 +65,8 @@ src="https://www.facebook.com/tr?id=1704784206779963&ev=PageView&noscript=1"
 import hashlib
 CSSV = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "styles.css"), "rb").read()).hexdigest()[:8]
 
-NAV = [("index.html", "Home"), ("guides/index.html", "Guides"), ("quiz.html", "Readiness quiz"), ("cost-of-living-in-africa.html", "Cost calculator"),
-       ("shop.html", "Shop"), ("about.html", "About Ada")]
+NAV = [("guides/index.html", "Guides"), ("cost-of-living-in-africa.html", "Calculator"), ("quiz.html", "Quiz"),
+       (SKILLFINDER + "&amp;utm_campaign=nav", "Skill Finder"), ("shop.html", "Shop"), ("about.html", "About")]
 
 
 def responsive(html):
@@ -107,7 +108,7 @@ def page(path, title, description, body, current=None, jsonld=None, image="img/c
     depth = path.count("/")
     pre = "../" * depth
     nav = "".join(
-        f'<a href="{pre}{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>'
+        f'<a href="{"" if href.startswith("http") else pre}{href}"{" aria-current=\"page\"" if href == current else ""}>{label}</a>'
         for href, label in NAV)
     url = DOMAIN + "/" + ("" if path == "index.html" else path)
     ld = ""
@@ -129,12 +130,12 @@ def page(path, title, description, body, current=None, jsonld=None, image="img/c
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <link rel="icon" href="{pre}favicon.ico" sizes="any">
 <link rel="icon" href="{pre}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{pre}apple-touch-icon.png">
 <link rel="manifest" href="{pre}site.webmanifest">
-<meta name="theme-color" content="#1D2B64">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="stylesheet" href="{pre}styles.css?v={CSSV}">
 {ld}
 {PIXEL}
@@ -185,7 +186,7 @@ def read(name):
     </form>
     <script src="../firebase-config.js"></script>
     <script type="module" src="../waitlist.js"></script>"""
-        return f.read().replace("{STAN}", WORKBOOK).replace("{WAITLIST}", waitlist)
+        return f.read().replace("{STAN}", WORKBOOK).replace("{SKILLFINDER}", SKILLFINDER + "&amp;utm_campaign=home").replace("{WAITLIST}", waitlist)
 
 
 def main():
@@ -225,13 +226,9 @@ def main():
     page("quiz.html", "Are You Ready to Move Back to Africa? Free Readiness Quiz",
          "Answer 11 quick questions and get your move-back readiness score, plus the areas to fix first.",
          read("quiz.html") + '<script src="quiz.js"></script>', "quiz.html")
-    page("cost-of-living-in-africa.html", "Cost of Living in Africa 2026: Free Calculator for 17 Cities | Move Back to Africa",
-         "What does it really cost to live in Africa? Compare monthly costs in 17 cities, including Zanzibar, in Ghana, Kenya, Nigeria, Rwanda, Senegal, Cote d'Ivoire, Uganda and Tanzania, capital vs calm city.",
-         read("cost-calculator.html"), "cost-of-living-in-africa.html",
-         {"@context": "https://schema.org", "@type": "WebApplication", "name": "The Cost of Living in Africa calculator",
-          "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "url": DOMAIN + "/cost-of-living-in-africa.html",
-          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-          "author": {"@type": "Person", "name": "Ada Eguzouwa"}})
+    # The calculator page is frozen during the Facebook ad test: same HTML and its own copy of the old stylesheet.
+    shutil.copy(os.path.join(ROOT, "frozen", "cost-of-living-in-africa.html"), OUT)
+    shutil.copy(os.path.join(ROOT, "calc-legacy.css"), OUT)
     page("guides/index.html", "Guides for Moving Back to Africa | Move Back to Africa",
          "Free, honest guides for the African diaspora planning a move or investment back home.",
          read("guides.html"), "guides/index.html")
