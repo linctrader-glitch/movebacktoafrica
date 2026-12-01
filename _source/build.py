@@ -104,7 +104,7 @@ def responsive(html):
     return re.sub(r'<img [^>]*?src="((?:\.\./)*)img/([a-z0-9-]+)\.(jpg|png)"[^>]*>', rep, html)
 
 
-def page(path, title, description, body, current=None, jsonld=None, image="img/cover-move-back.jpg"):
+def page(path, title, description, body, current=None, jsonld=None, image="img/share-home.jpg"):
     depth = path.count("/")
     pre = "../" * depth
     nav = "".join(
@@ -222,7 +222,7 @@ def main():
           "description": "A 55-question readiness checklist and nine worksheets covering income, budget, property, family, health, schooling, papers and your first 90 days.",
           "brand": {"@type": "Brand", "name": "Move Back to Africa"},
           "offers": {"@type": "Offer", "price": "37.00", "priceCurrency": "USD", "url": WORKBOOK,
-                     "availability": "https://schema.org/InStock"}})
+                     "availability": "https://schema.org/InStock"}}, image="img/cover-move-back.jpg")
     page("quiz.html", "Are You Ready to Move Back to Africa? Free Readiness Quiz",
          "Answer 11 quick questions and get your move-back readiness score, plus the areas to fix first.",
          read("quiz.html") + '<script src="quiz.js"></script>', "quiz.html")
