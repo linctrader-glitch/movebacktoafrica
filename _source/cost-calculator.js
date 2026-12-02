@@ -1,3 +1,4 @@
+import { checkEmail } from "./email-check.js?v=20261201";
 // Cost of Living in Africa calculator: 2 taps (city, lifestyle), then a range and the email box.
 // Children are set after unlocking. Visitors see a range;
 // the exact number, breakdown and entry rules unlock after their email is saved to Firebase.
@@ -171,10 +172,12 @@ async function saveLead(name, email) {
 $("col-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const email = $("col-email").value.trim(), msg = $("col-msg");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Please enter a valid email address."; $("col-email").focus(); return; }
   if (!$("col-consent").checked) { msg.textContent = "Please tick the box so we can email you."; return; }
   const btn = $("col-submit");
-  btn.disabled = true; msg.textContent = "Unlocking...";
+  btn.disabled = true; msg.textContent = "Checking your email...";
+  const problem = await checkEmail(email);
+  if (problem) { msg.textContent = problem; btn.disabled = false; $("col-email").focus(); track("JunkEmailBlocked", { form: "cost-calculator" }); return; }
+  msg.textContent = "Unlocking...";
   try {
     await saveLead("", email);
   } catch (err) {

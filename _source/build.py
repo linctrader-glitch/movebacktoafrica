@@ -185,7 +185,7 @@ def read(name):
       <p class="wl-msg" id="wl-msg" role="status" aria-live="polite"></p>
     </form>
     <script src="../firebase-config.js"></script>
-    <script type="module" src="../waitlist.js"></script>"""
+    <script type="module" src="../waitlist.js?v=20261201"></script>"""
         return f.read().replace("{STAN}", WORKBOOK).replace("{SKILLFINDER}", SKILLFINDER + "&amp;utm_campaign=home").replace("{WAITLIST}", waitlist)
 
 
@@ -195,7 +195,7 @@ def main():
     os.makedirs(OUT)
     shutil.copy(os.path.join(ROOT, "styles.css"), OUT)
     shutil.copy(os.path.join(ROOT, "quiz.js"), OUT)
-    for f in ("cost-calculator.js", "firebase-config.js", "waitlist.js"):
+    for f in ("cost-calculator.js", "firebase-config.js", "waitlist.js", "email-check.js"):
         shutil.copy(os.path.join(ROOT, f), OUT)
     for f in ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png"):
         shutil.copy(os.path.join(ROOT, f), OUT)

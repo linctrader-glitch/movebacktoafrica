@@ -1,3 +1,4 @@
+import { checkEmail } from "./email-check.js?v=20261201";
 // Training waitlist: saves name + email to Firestore "leads" with source "earn-training-waitlist".
 const $ = (id) => document.getElementById(id);
 const form = $("wl-form");
@@ -21,9 +22,11 @@ async function save(name, email) {
 form && form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = $("wl-name").value.trim(), email = $("wl-email").value.trim(), msg = $("wl-msg");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Please enter a valid email address."; $("wl-email").focus(); return; }
   if (!$("wl-consent").checked) { msg.textContent = "Please tick the box so I can email you the dates."; return; }
-  const btn = $("wl-submit"); btn.disabled = true; msg.textContent = "Adding you to the list...";
+  const btn = $("wl-submit"); btn.disabled = true; msg.textContent = "Checking your email...";
+  const problem = await checkEmail(email);
+  if (problem) { msg.textContent = problem; btn.disabled = false; $("wl-email").focus(); return; }
+  msg.textContent = "Adding you to the list...";
   try { await save(name, email); }
   catch (err) { console.error(err); msg.textContent = "Something went wrong. Please try again."; btn.disabled = false; return; }
   try { localStorage.setItem(KEY, "1"); } catch (e2) {}
