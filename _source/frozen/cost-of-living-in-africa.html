@@ -69,6 +69,15 @@ body h1, body h2, .col-big, .col-card .n, .col-cheque .n { font-family: "DM Seri
 .col-rk.calm i { background: var(--gold); }
 .col-band { background: var(--gold-soft); }
 .site-header { background: #FBF6EC; }
+/* Thank-you offer shown under the unlocked number */
+.col-offer { margin: 16px 0 4px; padding: 16px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; background: #FFFDF8; }
+.col-offer-h { margin: 0 0 6px; font-weight: 700; font-size: 1.05rem; color: var(--indigo-deep); line-height: 1.35; }
+.col-offer-p { margin: 0 0 6px; font-size: .95rem; color: var(--ink); }
+.col-offer-l { margin: 0 0 14px; padding-left: 20px; font-size: .95rem; color: var(--ink); }
+.col-offer-l li { margin: 2px 0; }
+.col-offer-btn { display: block; text-align: center; width: 100%; }
+.col-offer-alt { margin: 12px 0 0; text-align: center; font-size: .9rem; }
+.col-offer-alt a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 </style>
 <style>
 .col-hero { padding: 40px 0 96px; }
@@ -290,7 +299,13 @@ main > section.col-band { padding: 32px 0; }
               <button type="button" data-k="2">2</button>
               <button type="button" data-k="3">3+</button>
             </div>
-            <p class="col-upsell"><a href="https://stan.store/buildwithada/p/how-to-move-back-to-africa" data-workbook="under-number">Go from &ldquo;someday&rdquo; to a date on the calendar. The step-by-step relocation workbook, $37 &rarr;</a></p>
+            <div class="col-offer" id="col-offer">
+              <p class="col-offer-h" id="col-offerh">Here&rsquo;s how to get there.</p>
+              <p class="col-offer-p">How to Move Back to Africa, the step-by-step relocation workbook:</p>
+              <ul class="col-offer-l"><li>A 55-question readiness checklist</li><li>Budget and income worksheets</li><li>Your first 90 days, mapped out</li></ul>
+              <a class="btn gold col-offer-btn" href="https://stan.store/buildwithada/p/how-to-move-back-to-africa" data-workbook="offer">Get the workbook, $37</a>
+              <p class="col-offer-alt"><a href="https://stan.store/buildwithada/p/african-investment-strategy-consultation" data-consult="offer">Prefer one-on-one help? Book a consultation, $150 &rarr;</a></p>
+            </div>
             <p class="col-fine" id="col-blurb" style="margin-top: 14px;"></p>
           </div>
           <div class="col-bars" id="col-bars"></div>
@@ -360,7 +375,7 @@ main > section.col-band { padding: 32px 0; }
 </section>
 
 <script src="firebase-config.js"></script>
-<script type="module" src="cost-calculator.js?v=20261201"></script>
+<script type="module" src="cost-calculator.js?v=20261205"></script>
 
 </main>
 <footer class="site-footer">

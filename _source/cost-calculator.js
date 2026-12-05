@@ -58,6 +58,7 @@ const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const LV = ["careful", "comfortable", "generous"];
 const KEY = "mba-col-unlocked";
 let city = -1, lvl = 1, kids = 0, step = 1, unlocked = false;
+let offerSeen = false;
 try { unlocked = localStorage.getItem(KEY) === "1"; } catch (e) {}
 
 const tot = (c, l, k) => D[C[c][0]].slice(0, 7).reduce((s, r) => s + r[l], 0) + D[C[c][0]][7][l] * k;
@@ -90,6 +91,8 @@ function draw() {
   $("col-ready").textContent = `Your ${c[0]} cost estimate is ready`;
   $("col-gatep").textContent = `Enter your email to see your ${LV[lvl]} monthly cost for ${c[0]}, the full breakdown and ${c[1]}'s entry rules. Free.`;
   if (!unlocked) return;
+  $("col-offerh").textContent = `A ${LV[lvl]} life in ${c[0]}: about ${usd(t)} a month. Here's how to get there.`;
+  if (!offerSeen) { offerSeen = true; track("OfferSeen", { from: "cost-calculator", city: c[0] }); }
   $("col-total").innerHTML = `${usd(t)}<small> / month</small>`;
   $("col-year").textContent = usd(t * 12);
   $("col-range").textContent = `${usd(tot(city, 0, kids))} to ${usd(tot(city, 2, kids))}`;
@@ -135,6 +138,9 @@ function draw0() { document.querySelectorAll("#col-seg button").forEach((x) => x
 // Tell Meta when someone clicks a workbook button here, and which one.
 document.querySelectorAll("a[data-workbook]").forEach((a) => a.addEventListener("click", () => {
   track("WorkbookClick", { from: "cost-calculator", button: a.dataset.workbook, city: city >= 0 ? C[city][0] : "none", unlocked: unlocked });
+}));
+document.querySelectorAll("a[data-consult]").forEach((a) => a.addEventListener("click", () => {
+  track("ConsultClick", { from: "cost-calculator", button: a.dataset.consult, city: city >= 0 ? C[city][0] : "none" });
 }));
 $("col-again").onclick = () => { $("col-city").value = ""; city = -1; $("col-hint").textContent = ""; go(1); $("col-city").focus({ preventScroll: true }); };
 
