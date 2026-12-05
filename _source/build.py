@@ -195,13 +195,14 @@ def main():
     os.makedirs(OUT)
     shutil.copy(os.path.join(ROOT, "styles.css"), OUT)
     shutil.copy(os.path.join(ROOT, "quiz.js"), OUT)
-    for f in ("cost-calculator.js", "firebase-config.js", "waitlist.js", "email-check.js"):
+    for f in ("cost-calculator.js", "firebase-config.js", "waitlist.js", "email-check.js", "guide-gate.js"):
         shutil.copy(os.path.join(ROOT, f), OUT)
     for f in ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png"):
         shutil.copy(os.path.join(ROOT, f), OUT)
     with open(os.path.join(OUT, "site.webmanifest"), "w") as f:
         f.write(json.dumps({"name": "Move Back to Africa", "short_name": "Move Back", "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"}], "theme_color": "#1D2B64", "background_color": "#ffffff", "display": "standalone"}))
     shutil.copytree(os.path.join(ROOT, "img"), os.path.join(OUT, "img"))
+    shutil.copytree(os.path.join(ROOT, "downloads"), os.path.join(OUT, "downloads"))
 
     person = {"@context": "https://schema.org", "@type": "Person", "name": "Ada Eguzouwa",
               "jobTitle": "Nurse-turned-agripreneur, founder of Build With Ada and Move Back to Africa",
@@ -352,6 +353,14 @@ def main():
                "Ask who will buy, at what price and how often. Find out what customers pay today, what it costs to serve them and who will manage the day-to-day work, and use a trial stay to meet customers and test the idea."),
           ], "img/training-audience.jpg")
 
+    # Free email-gated PDF. Short URL for live streams: movebacktoafrica.com/jobs
+    page("jobs/index.html", "Moving Back to Africa for Work? Free Africa Job Pay Guide",
+         "Will your salary land in dollars or local currency? Free 6-page guide: real job ads in Africa and remote roles, what they say about pay, and what to ask a recruiter.",
+         read("job-pay-guide.html"), "guides/index.html",
+         {"@context": "https://schema.org", "@type": "Article", "headline": "Moving Back to Africa for Work? The Africa Job Pay Guide",
+          "datePublished": "2026-12-04", "publisher": {"@type": "Organization", "name": "Move Back to Africa"},
+          "image": DOMAIN + "/img/share-job-pay-guide.jpg"}, image="img/share-job-pay-guide.jpg")
+
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
     urls = ["", "about.html", "shop.html", "quiz.html", "cost-of-living-in-africa.html", "guides/index.html",
@@ -361,11 +370,11 @@ def main():
             "guides/where-should-i-move-in-africa.html",
             "guides/moving-back-to-africa-questions-2026.html",
             "guides/trust-family-with-money-back-home.html",
-            "guides/how-will-i-earn-a-living-after-moving-back-to-africa.html"]
+            "guides/how-will-i-earn-a-living-after-moving-back-to-africa.html", "jobs/"]
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
-            mod = "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
+            mod = "2026-12-04" if u == "jobs/" else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
             f.write(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{mod}</lastmod></url>\n")
         f.write("</urlset>\n")
     with open(os.path.join(OUT, "CNAME"), "w") as f:
