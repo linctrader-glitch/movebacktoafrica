@@ -230,6 +230,8 @@ def main():
     # The calculator page is frozen during the Facebook ad test: same HTML and its own copy of the old stylesheet.
     shutil.copy(os.path.join(ROOT, "frozen", "cost-of-living-in-africa.html"), OUT)
     shutil.copy(os.path.join(ROOT, "calc-legacy.css"), OUT)
+    # Private leads dashboard (noindex, not linked anywhere).
+    shutil.copy(os.path.join(ROOT, "admin.html"), OUT)
     page("guides/index.html", "Guides for Moving Back to Africa | Move Back to Africa",
          "Free, honest guides for the African diaspora planning a move or investment back home.",
          read("guides.html"), "guides/index.html")

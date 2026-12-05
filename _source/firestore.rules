@@ -1,12 +1,25 @@
 rules_version = '2';
 // Paste into Firebase console > Firestore Database > Rules, then Publish.
-// Visitors can only ADD a lead with exactly these fields. Nobody can read, change or delete leads
-// from the website; you read them in the Firebase console.
+// Visitors can only ADD a lead. Only the admin Google account (signed in on /admin.html)
+// can read leads and change their status and note. Nobody can delete leads from the website.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'ADMIN_EMAIL';
+    }
+    function optStr(d, k, n) {
+      return !(k in d) || (d[k] is string && d[k].size() <= n);
+    }
     match /leads/{lead} {
-      allow read, update, delete: if false;
-      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'source', 'consent', 'page', 'createdAt'])
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'note'])
+        && request.resource.data.status is string && request.resource.data.status.size() <= 40
+        && request.resource.data.note is string && request.resource.data.note.size() <= 500;
+      allow delete: if false;
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'source', 'consent', 'page', 'createdAt', 'city', 'lifestyle', 'monthly'])
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 200
         && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
@@ -17,6 +30,9 @@ service cloud.firestore {
         && request.resource.data.consent == true
         && request.resource.data.page is string
         && request.resource.data.page.size() <= 200
+        && optStr(request.resource.data, 'city', 60)
+        && optStr(request.resource.data, 'lifestyle', 20)
+        && (!('monthly' in request.resource.data) || (request.resource.data.monthly is int && request.resource.data.monthly >= 0 && request.resource.data.monthly < 100000))
         && request.resource.data.createdAt == request.time;
     }
     match /{document=**} {
