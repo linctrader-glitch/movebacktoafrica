@@ -234,6 +234,8 @@ def main():
     shutil.copy(os.path.join(ROOT, "admin.html"), OUT)
     # Ad landing page (Sam Stoffel-style start page for the calculator).
     shutil.copy(os.path.join(ROOT, "start.html"), OUT)
+    # 1:1 offer page ($997 30-day plan, free fit-call form).
+    shutil.copy(os.path.join(ROOT, "work-with-ada.html"), OUT)
     page("guides/index.html", "Guides for Moving Back to Africa | Move Back to Africa",
          "Free, honest guides for the African diaspora planning a move or investment back home.",
          read("guides.html"), "guides/index.html")

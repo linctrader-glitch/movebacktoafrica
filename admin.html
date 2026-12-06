@@ -88,7 +88,7 @@ const app = initializeApp(window.MBA_FIREBASE);
 const auth = getAuth(app), db = getFirestore(app);
 const $ = (id) => document.getElementById(id);
 const WORKBOOK = "https://stan.store/buildwithada/p/how-to-move-back-to-africa";
-const CONSULT = "https://stan.store/buildwithada/p/african-investment-strategy-consultation";
+const CONSULT = "https://movebacktoafrica.com/work-with-ada.html";
 const SIGN = "\n\nAda Eguzouwa\nMove Back to Africa\n\nIf you'd rather not get emails from me, just reply \"stop\" and I won't write again.";
 const where = (l) => l.city ? ` for ${l.city}` : "";
 const TEMPLATES = [
@@ -96,12 +96,14 @@ const TEMPLATES = [
     body: (l) => `Hi,\n\nIt's Ada from Move Back to Africa. You used my cost of living calculator${where(l)} recently, so I wanted to check in personally.\n\nWhat's the one thing making the move feel hard right now: money, work, family, or something else? Just hit reply and tell me. I read every email.\n\nIf you want a step-by-step plan, my relocation workbook walks you through it, from your budget to your first 90 days:\n${WORKBOOK}` + SIGN },
   { label: "Workbook offer", subject: () => "From \"someday\" to a date on the calendar",
     body: (l) => `Hi,\n\nYou've seen what life${where(l)} would cost each month. The next question is usually: how do I actually get there?\n\nThat's why I made How to Move Back to Africa, a 29-page workbook with a 55-question readiness checklist, budget and income worksheets, a documents organiser and a first 90 days map.\n\nIt's $37 here:\n${WORKBOOK}\n\nAny questions, just reply.` + SIGN },
-  { label: "Consultation invite", subject: () => "Want to talk through your move?",
-    body: (l) => `Hi,\n\nIf you're serious about moving or investing back home${l.city ? ` in ${l.city}` : ""} and would rather talk it through than plan alone, I offer a one-on-one African Investment Strategy Consultation.\n\nWe look at your budget, timing and the mistakes that cost people the most, and you leave with clear next steps. It's $150, and you can book here:\n${CONSULT}\n\nOr reply with your question first. Happy to help.` + SIGN },
+  { label: "Reply to free call request", subject: () => "Let's book your free call",
+    body: (l) => `Hi${l.name ? " " + l.name : ""},\n\nThank you for reaching out about working together${l.city ? ` on your plans for ${l.city}` : ""}. I'd love to hear more.\n\nCould you reply with 2 or 3 times that suit you this week for a 20-minute call on Zoom or WhatsApp, and your time zone? I'll confirm one straight away.\n\nBefore we talk, think about this: if everything went right, where would you be living or investing 2 years from now?` + SIGN },
+  { label: "Free call invite", subject: () => "Want to talk through your move?",
+    body: (l) => `Hi,\n\nIf you're serious about moving or investing back home${l.city ? ` in ${l.city}` : ""} and would rather not plan it alone, let's talk.\n\nI'm offering free 20-minute calls this month. We'll look at your goal, your timing and the mistakes that cost people the most, and you'll leave with a clear next step. Book here:\n${CONSULT}\n\nOr just reply with your question first.` + SIGN },
   { label: "Blank email", subject: () => "", body: () => "Hi,\n\n" + SIGN },
 ];
 const STATUSES = ["New", "Emailed", "Replied", "Bought workbook", "Booked consult", "Not interested"];
-const SOURCE_NAMES = { "cost-of-living-calculator": "Cost calculator", "africa-job-pay-guide": "Job pay guide", "earn-training-waitlist": "Earn waitlist" };
+const SOURCE_NAMES = { "cost-of-living-calculator": "Cost calculator", "africa-job-pay-guide": "Job pay guide", "earn-training-waitlist": "Earn waitlist", "work-with-ada": "Free call request" };
 let leads = [], src = "all", st = "all";
 
 $("go").onclick = async () => {
