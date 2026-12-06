@@ -361,9 +361,9 @@ def main():
 
     # Free email-gated PDF. Short URL for live streams: movebacktoafrica.com/jobs
     page("jobs/index.html", "Thinking of Moving Back? Explore International Development Jobs in Africa and Remote Jobs",
-         "Recent international development, remote and LinkedIn jobs you can do while living in Africa, updated December 2026, plus a free guide to what currency your salary will land in.",
+         "Recent international development jobs in Africa and remote jobs you can do while living in Africa, updated December 2026, plus a free Job Offer Checklist.",
          read("job-pay-guide.html"), "guides/index.html",
-         {"@context": "https://schema.org", "@type": "Article", "headline": "Moving Back to Africa for Work? The Africa Job Pay Guide",
+         {"@context": "https://schema.org", "@type": "Article", "headline": "Thinking of Moving Back? Explore International Development Jobs in Africa and Remote Jobs",
           "datePublished": "2026-12-04", "publisher": {"@type": "Organization", "name": "Move Back to Africa"},
           "image": DOMAIN + "/img/share-job-pay-guide.jpg"}, image="img/share-job-pay-guide.jpg")
 

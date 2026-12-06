@@ -25,14 +25,14 @@ async function save(name, email) {
 form && form.addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = $("gate-name").value.trim(), email = $("gate-email").value.trim(), msg = $("gate-msg");
-  if (!$("gate-consent").checked) { msg.textContent = "Please tick the box so I can send you the guide."; return; }
+  if (!$("gate-consent").checked) { msg.textContent = "Please tick the box so I can send you the checklist."; return; }
   const btn = $("gate-submit"); btn.disabled = true; msg.textContent = "Checking your email...";
   const problem = await checkEmail(email);
   if (problem) { msg.textContent = problem; btn.disabled = false; $("gate-email").focus(); return; }
-  msg.textContent = "Getting your guide...";
+  msg.textContent = "Getting your checklist...";
   try { await save(name, email); }
   catch (err) { console.error(err); msg.textContent = "Something went wrong. Please try again."; btn.disabled = false; return; }
   try { localStorage.setItem(KEY, "1"); } catch (e2) {}
-  if (window.fbq) window.fbq("track", "Lead", { content_name: "Africa Job Pay Guide" });
+  if (window.fbq) window.fbq("track", "Lead", { content_name: "Job Offer Checklist" });
   unlock();
 });
