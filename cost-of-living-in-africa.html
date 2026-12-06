@@ -39,6 +39,15 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1704784206779963&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
+<script>if (/[?&]from=start\b/.test(location.search)) document.documentElement.classList.add("funnel");</script>
+<style>
+/* Funnel mode: visitors from start.html see no menu and go straight to the questions */
+html.funnel .site-header .nav { display: none; }
+html.funnel .site-header .brand { pointer-events: none; }
+html.funnel .col-mark, html.funnel .col-hero .lead { display: none; }
+html.funnel .col-hero { padding-top: 14px; }
+html.funnel .col-hero h1 { font-size: 1.45rem; margin: 0; }
+</style>
 </head>
 <body>
 <div class="weave thin" aria-hidden="true"></div>

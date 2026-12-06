@@ -232,6 +232,8 @@ def main():
     shutil.copy(os.path.join(ROOT, "calc-legacy.css"), OUT)
     # Private leads dashboard (noindex, not linked anywhere).
     shutil.copy(os.path.join(ROOT, "admin.html"), OUT)
+    # Ad landing page (Sam Stoffel-style start page for the calculator).
+    shutil.copy(os.path.join(ROOT, "start.html"), OUT)
     page("guides/index.html", "Guides for Moving Back to Africa | Move Back to Africa",
          "Free, honest guides for the African diaspora planning a move or investment back home.",
          read("guides.html"), "guides/index.html")
