@@ -360,7 +360,7 @@ def main():
           ], "img/training-audience.jpg")
 
     # Free email-gated PDF. Short URL for live streams: movebacktoafrica.com/jobs
-    page("jobs/index.html", "Jobs in Africa and Remote Jobs You Can Do From Africa | Free Job Pay Guide",
+    page("jobs/index.html", "Thinking of Moving Back? Explore International Development Jobs in Africa and Remote Jobs",
          "Recent international development, remote and LinkedIn jobs you can do while living in Africa, updated December 2026, plus a free guide to what currency your salary will land in.",
          read("job-pay-guide.html"), "guides/index.html",
          {"@context": "https://schema.org", "@type": "Article", "headline": "Moving Back to Africa for Work? The Africa Job Pay Guide",
