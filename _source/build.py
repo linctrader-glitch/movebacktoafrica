@@ -360,8 +360,8 @@ def main():
           ], "img/training-audience.jpg")
 
     # Free email-gated PDF. Short URL for live streams: movebacktoafrica.com/jobs
-    page("jobs/index.html", "Moving Back to Africa for Work? Free Africa Job Pay Guide",
-         "Will your salary land in dollars or local currency? Free 6-page guide: real job ads in Africa and remote roles, what they say about pay, and what to ask a recruiter.",
+    page("jobs/index.html", "Jobs in Africa and Remote Jobs You Can Do From Africa | Free Job Pay Guide",
+         "Recent international development, remote and LinkedIn jobs you can do while living in Africa, updated December 2026, plus a free guide to what currency your salary will land in.",
          read("job-pay-guide.html"), "guides/index.html",
          {"@context": "https://schema.org", "@type": "Article", "headline": "Moving Back to Africa for Work? The Africa Job Pay Guide",
           "datePublished": "2026-12-04", "publisher": {"@type": "Organization", "name": "Move Back to Africa"},
@@ -380,7 +380,7 @@ def main():
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
-            mod = "2026-12-04" if u == "jobs/" else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
+            mod = "2026-12-06" if u == "jobs/" else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
             f.write(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{mod}</lastmod></url>\n")
         f.write("</urlset>\n")
     with open(os.path.join(OUT, "CNAME"), "w") as f:

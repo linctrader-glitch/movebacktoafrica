@@ -263,3 +263,15 @@ section + section { border-top: 1px solid var(--line); }
 .gate-done p { margin: 0 0 14px; }
 .waitlist-card .gate-done .wl-btn { text-align: center; }
 .waitlist-card form.hidden, .gate-done.hidden { display: none; }
+
+/* Job board on /jobs */
+.jobs-board { margin: 2.6em 0 1em; padding: 0; }
+.jobs-board h3 { margin-top: 1.6em; color: var(--accent); }
+.prose .jobs-list { list-style: none; padding: 0; margin: 0 0 1em; }
+.prose .jobs-list li { border-top: 1px solid var(--line); padding: 16px 0 12px; margin: 0; }
+.jobs-list p { margin: 0 0 6px; }
+.job-meta { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.job-pay { color: var(--accent); background: #F6E7C1; padding: 1px 6px; border-radius: 4px; }
+.job-title { font-size: 1.12rem; }
+.job-links { font-size: .95rem; font-weight: 700; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.job-links a { text-decoration-color: var(--gold); }
