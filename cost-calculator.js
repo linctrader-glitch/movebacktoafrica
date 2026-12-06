@@ -155,7 +155,8 @@ async function saveLead(name, email) {
   const body = JSON.stringify({ writes: [{
     update: { name: `${base}/leads/${id}`, fields: {
       name: s(name.slice(0, 80)), email: s(email.slice(0, 200)), source: s("cost-of-living-calculator"),
-      consent: { booleanValue: true }, page: s(location.pathname.slice(0, 200))
+      consent: { booleanValue: true }, page: s(location.pathname.slice(0, 200)),
+      ...(city >= 0 ? { city: s(C[city][0].slice(0, 60)), lifestyle: s(LV[lvl]), monthly: { integerValue: String(Math.round(tot(city, lvl, kids))) } } : {})
     } },
     updateTransforms: [{ fieldPath: "createdAt", setToServerValue: "REQUEST_TIME" }],
     currentDocument: { exists: false }
