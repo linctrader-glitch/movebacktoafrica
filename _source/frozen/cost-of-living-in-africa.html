@@ -47,6 +47,14 @@ html.funnel .site-header .brand { pointer-events: none; }
 html.funnel .col-mark, html.funnel .col-hero .lead { display: none; }
 html.funnel .col-hero { padding-top: 14px; }
 html.funnel .col-hero h1 { font-size: 1.45rem; margin: 0; }
+/* Income comparison under the unlocked number */
+.col-inc { margin: 16px 0 4px; padding: 14px; border-radius: 12px; background: var(--gold-soft); }
+.col-inc label { display: block; font-weight: 700; color: var(--indigo-deep); margin-bottom: 8px; font-size: .98rem; }
+.col-inc-row { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; }
+.col-inc-row span { font-weight: 700; color: var(--muted); font-size: .9rem; }
+.col-inc-row input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 12px 0; font: inherit; font-size: 1.05rem; background: transparent; color: var(--ink); }
+.col-inc-res { margin: 10px 0 0; font-size: .95rem; line-height: 1.45; color: var(--ink); }
+.col-inc-res b { color: var(--indigo-deep); }
 </style>
 </head>
 <body>
@@ -301,6 +309,11 @@ main > section.col-band { padding: 32px 0; }
           <div>
             <div class="col-big" id="col-total"></div>
             <div class="col-sub"><span>Per year <b id="col-year"></b></span><span>Range <b id="col-range"></b></span></div>
+            <div class="col-inc">
+              <label for="col-income">How does this compare with what you earn now?</label>
+              <div class="col-inc-row"><span aria-hidden="true">US$</span><input id="col-income" type="text" inputmode="numeric" autocomplete="off" placeholder="Your monthly take-home pay" maxlength="9"></div>
+              <p class="col-inc-res" id="col-incres" aria-live="polite">Optional. A rough number is fine, and it stays on your phone.</p>
+            </div>
             <p class="col-lab col-kidlab">Children in international school?</p>
             <div class="col-opts col-opts-row" id="col-kidopts">
               <button type="button" data-k="0">None</button>
@@ -384,7 +397,7 @@ main > section.col-band { padding: 32px 0; }
 </section>
 
 <script src="firebase-config.js"></script>
-<script type="module" src="cost-calculator.js?v=20261206"></script>
+<script type="module" src="cost-calculator.js?v=20261207"></script>
 
 </main>
 <footer class="site-footer">

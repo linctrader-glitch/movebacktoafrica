@@ -58,7 +58,7 @@ const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const LV = ["careful", "comfortable", "generous"];
 const KEY = "mba-col-unlocked";
 let city = -1, lvl = 1, kids = 0, step = 1, unlocked = false;
-let offerSeen = false;
+let offerSeen = false, income = 0, incomeTracked = false;
 try { unlocked = localStorage.getItem(KEY) === "1"; } catch (e) {}
 
 const tot = (c, l, k) => D[C[c][0]].slice(0, 7).reduce((s, r) => s + r[l], 0) + D[C[c][0]][7][l] * k;
@@ -95,6 +95,12 @@ function draw() {
   if (!offerSeen) { offerSeen = true; track("OfferSeen", { from: "cost-calculator", city: c[0] }); }
   $("col-total").innerHTML = `${usd(t)}<small> / month</small>`;
   $("col-year").textContent = usd(t * 12);
+  if (income > 0) {
+    const pct = Math.round(t / income * 100), gap = income - t;
+    $("col-incres").innerHTML = gap >= 0
+      ? `That's <b>${pct}% of what you earn today</b>. Your current pay would cover it, with <b>${usd(gap)} left over</b> each month${pct > 85 ? ", but it's tight, so plan the first cheque separately" : ""}.`
+      : `That's <b>more than you earn today</b>, about <b>${usd(-gap)} a month short</b>. A calmer city, or income you can earn from Africa, could close the gap.`;
+  } else $("col-incres").textContent = "Optional. A rough number is fine, and it stays on your phone.";
   $("col-range").textContent = `${usd(tot(city, 0, kids))} to ${usd(tot(city, 2, kids))}`;
   $("col-blurb").textContent = BLURB[city];
   const rows = D[c[0]].map((r, i) => [CAT[i], i === 7 ? r[lvl] * kids : r[lvl]]).filter((r, i) => i < 7 || kids);
@@ -118,6 +124,13 @@ function draw() {
   $("col-rules").innerHTML = R[c[1]].map((r, i) => `<details ${i === 0 ? "open" : ""}><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join("");
 }
 
+$("col-income").addEventListener("input", (e) => {
+  const v = e.target.value.replace(/[^0-9]/g, "");
+  e.target.value = v ? (+v).toLocaleString("en-US") : "";
+  income = +v || 0;
+  draw();
+  if (income && !incomeTracked) { incomeTracked = true; track("IncomeCompared", { city: city >= 0 ? C[city][0] : "none" }); }
+});
 $("col-city").addEventListener("change", (e) => {
   city = e.target.value === "" ? -1 : +e.target.value;
   $("col-hint").textContent = city < 0 ? "" : "Now tap how you want to live.";
