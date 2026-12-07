@@ -19,7 +19,7 @@ service cloud.firestore {
         && request.resource.data.status is string && request.resource.data.status.size() <= 40
         && request.resource.data.note is string && request.resource.data.note.size() <= 500;
       allow delete: if false;
-      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'source', 'consent', 'page', 'createdAt', 'city', 'lifestyle', 'monthly'])
+      allow create: if request.resource.data.keys().hasOnly(['name', 'email', 'source', 'consent', 'page', 'createdAt', 'city', 'lifestyle', 'monthly', 'score', 'gap', 'areas', 'answers'])
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 200
         && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
@@ -33,6 +33,10 @@ service cloud.firestore {
         && optStr(request.resource.data, 'city', 60)
         && optStr(request.resource.data, 'lifestyle', 20)
         && (!('monthly' in request.resource.data) || (request.resource.data.monthly is int && request.resource.data.monthly >= 0 && request.resource.data.monthly < 100000))
+        && (!('score' in request.resource.data) || (request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 100))
+        && optStr(request.resource.data, 'gap', 60)
+        && (!('areas' in request.resource.data) || (request.resource.data.areas is map && request.resource.data.areas.size() <= 10))
+        && (!('answers' in request.resource.data) || (request.resource.data.answers is list && request.resource.data.answers.size() <= 20))
         && request.resource.data.createdAt == request.time;
     }
     match /{document=**} {

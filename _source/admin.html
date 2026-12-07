@@ -103,7 +103,7 @@ const TEMPLATES = [
   { label: "Blank email", subject: () => "", body: () => "Hi,\n\n" + SIGN },
 ];
 const STATUSES = ["New", "Emailed", "Replied", "Bought workbook", "Booked consult", "Not interested"];
-const SOURCE_NAMES = { "cost-of-living-calculator": "Cost calculator", "africa-job-pay-guide": "Job pay guide", "earn-training-waitlist": "Earn waitlist", "work-with-ada": "Free call request" };
+const SOURCE_NAMES = { "cost-of-living-calculator": "Cost calculator", "africa-job-pay-guide": "Job pay guide", "earn-training-waitlist": "Earn waitlist", "work-with-ada": "Free call request", "roots-assessment": "Roots Assessment" };
 let leads = [], src = "all", st = "all";
 
 $("go").onclick = async () => {
@@ -165,7 +165,8 @@ function render() {
   $("list").innerHTML = v.map((l) => `
     <div class="lead" data-id="${l.id}">
       <div class="top"><a href="mailto:${esc(l.email)}">${esc(l.email)}</a><span class="date">${l.at ? l.at.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : ""}</span></div>
-      <div class="meta"><span class="tag">${esc(SOURCE_NAMES[l.source] || l.source || "")}</span>${l.name ? esc(l.name) + " · " : ""}${l.city ? esc(l.city) : ""}${l.lifestyle ? " · " + esc(l.lifestyle) : ""}${l.monthly ? " · $" + Number(l.monthly).toLocaleString() + "/mo" : ""}</div>
+      <div class="meta"><span class="tag">${esc(SOURCE_NAMES[l.source] || l.source || "")}</span>${l.name ? esc(l.name) + " · " : ""}${l.city ? esc(l.city) : ""}${l.lifestyle ? " · " + esc(l.lifestyle) : ""}${l.monthly ? " · $" + Number(l.monthly).toLocaleString() + "/mo" : ""}${typeof l.score === "number" ? " · " + l.score + "% ready · biggest gap: " + esc(l.gap || "") : ""}</div>
+      ${Array.isArray(l.answers) && l.answers.length ? `<details class="answers"><summary>Assessment answers</summary><ul>${l.answers.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
       <div class="row">
         <select aria-label="Status">${STATUSES.map((s) => `<option${(l.status || "New") === s ? " selected" : ""}>${s}</option>`).join("")}</select>
         <input aria-label="Note" placeholder="Add a note" value="${esc(l.note || "")}" maxlength="500">
@@ -204,7 +205,7 @@ function render() {
 }
 
 $("csv").onclick = () => {
-  const cols = ["email", "name", "source", "city", "lifestyle", "monthly", "status", "note", "date"];
+  const cols = ["email", "name", "source", "city", "lifestyle", "monthly", "score", "gap", "status", "note", "date"];
   const rows = visible().map((l) => cols.map((c) => c === "date" ? (l.at ? l.at.toISOString().slice(0, 10) : "") : c === "status" ? (l.status || "New") : (l[c] ?? "")));
   const csv = [cols, ...rows].map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
   const a = document.createElement("a");
