@@ -90,9 +90,22 @@ const $ = (id) => document.getElementById(id);
 const WORKBOOK = "https://stan.store/buildwithada/p/how-to-move-back-to-africa";
 const CONSULT = "https://movebacktoafrica.com/work-with-ada.html";
 const SIGN = "\n\nAda Eguzouwa\nMove Back to Africa\n\nIf you'd rather not get emails from me, just reply \"stop\" and I won't write again.";
+const BOOK = "https://calendar.app.google/GzN9zXCRcqQwDSg39";
+const GAP_LINES = {
+  "Goal and timeline": "Most people stall here because the move is still a wish without a date. Once you have one clear sentence and a target date, every other decision gets easier.",
+  "Country choice": "Most people stall here because they're choosing from an old picture of home. Narrowing to one place and checking today's reality changes everything.",
+  "Budget and money": "Most people stall here because the numbers feel scary while they're vague. Once they're on paper, with a buffer and an income plan, they become a plan.",
+  "Documents and visa": "Most people stall here, and it's also where people get overcharged. Knowing your route and your documents before you pay anyone protects you.",
+  "Mindset and support": "Most people stall here quietly: doubt, family pressure, or not knowing who to trust. That's the part we can work on first."
+};
 const where = (l) => l.city ? ` for ${l.city}` : "";
 const TEMPLATES = [
-  { label: "Check-in after the calculator", subject: (l) => l.city ? `Your ${l.city} numbers` : "Your Africa cost numbers",
+  { label: "Roots Assessment follow-up", for: "roots-assessment",
+    subject: (l) => typeof l.score === "number" ? `Your Roots Assessment: ${l.score}% ready` : "Your Roots Assessment results",
+    body: (l) => `Hi${l.name ? " " + l.name : ""},\n\nIt's Ada from Build With Ada. Thank you for taking the Roots Assessment.` +
+      (typeof l.score === "number" ? `\n\nYou scored ${l.score}% ready, and your biggest gap right now is ${l.gap || "one area"}. ${GAP_LINES[l.gap] || "That's normal, and it's fixable."}` : "") +
+      `\n\nI'd love to go through your results with you on a free 20-minute call. We'll look at your biggest gap together and set your first three steps. Pick a time that suits you here:\n${BOOK}\n\nOr just reply and tell me what's making the move feel hard right now. I read every email.\n\nAda Eguzouwa\nBuild With Ada\n\nIf you'd rather not get emails from me, just reply "stop" and I won't write again.` },
+  { label: "Check-in after the calculator", for: "cost-of-living-calculator", subject: (l) => l.city ? `Your ${l.city} numbers` : "Your Africa cost numbers",
     body: (l) => `Hi,\n\nIt's Ada from Move Back to Africa. You used my cost of living calculator${where(l)} recently, so I wanted to check in personally.\n\nWhat's the one thing making the move feel hard right now: money, work, family, or something else? Just hit reply and tell me. I read every email.\n\nIf you want a step-by-step plan, my relocation workbook walks you through it, from your budget to your first 90 days:\n${WORKBOOK}` + SIGN },
   { label: "Workbook offer", subject: () => "From \"someday\" to a date on the calendar",
     body: (l) => `Hi,\n\nYou've seen what life${where(l)} would cost each month. The next question is usually: how do I actually get there?\n\nThat's why I made How to Move Back to Africa, a 29-page workbook with a 55-question readiness checklist, budget and income worksheets, a documents organiser and a first 90 days map.\n\nIt's $37 here:\n${WORKBOOK}\n\nAny questions, just reply.` + SIGN },
@@ -172,7 +185,7 @@ function render() {
         <input aria-label="Note" placeholder="Add a note" value="${esc(l.note || "")}" maxlength="500">
       </div>
       <div class="mail">
-        <select aria-label="Email template">${TEMPLATES.map((t, i) => `<option value="${i}">${esc(t.label)}</option>`).join("")}</select>
+        <select aria-label="Email template">${TEMPLATES.map((t, i) => `<option value="${i}"${t.for === l.source ? " selected" : ""}>${esc(t.label)}</option>`).join("")}</select>
         <button class="btn" type="button">Email</button>
       </div>
       <div class="saved"></div>
