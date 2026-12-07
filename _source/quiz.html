@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Roots Assessment: Free 2-Minute Move-Back Readiness Quiz | Build With Ada</title>
+<meta name="description" content="Ten quick questions show what's holding you back from moving home or investing in Africa, and the order to fix it in. Free, under 2 minutes, instant results.">
+<link rel="canonical" href="https://movebacktoafrica.com/quiz.html">
+<meta property="og:title" content="The Roots Assessment: find out what's stopping you from living the life of your dreams">
+<meta property="og:description" content="Ten quick questions show what's holding you back from moving home or investing in Africa, and the order to fix it in.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://movebacktoafrica.com/quiz.html">
+<meta property="og:image" content="https://movebacktoafrica.com/img/share-home.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1704784206779963');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1704784206779963&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Atkinson+Hyperlegible:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and steady: a trusted guide, not a sales page
+   IDEA a tree's root system: each of the 5 areas is a root, readiness is how deep the roots go
+   PICTURE the question card itself while answering; on results, a tree whose 5 roots grow to each area's score
+   COLOUR matches Ada's cost calculator: maroon #4A0D0D band, gold #C9A227, cream #FBF6EC ground, leaf #1F4D3A, clay #B8442A for the biggest gap
+   TYPE DM Serif Display for titles and the score, Atkinson Hyperlegible for everything else, as on the calculator
+   LAYOUT landing like a one-screen audit page: pill, big centred headline with one marked phrase, promise, intro video, start button, three checks; then maroon progress band over one calm question column; results put tree beside score, then the order to fix */
+:root{color-scheme:light dark;--bg:light-dark(#FBF6EC,#1c0d0b);--ink:light-dark(#2B2B2B,#f5ece0);--mute:light-dark(#6B5D4E,#c9b8a4);--green:#4A0D0D;--leaf:#1F4D3A;--band:light-dark(#4A0D0D,#3A0A0A);--gold:#C9A227;--clay:#B8442A;--soil:light-dark(#F3E7CF,#2a1714);--line:light-dark(#E7D9BD,#4a2f28);--card:light-dark(#ffffff,#24110e);--pick:light-dark(#F3E7CF,#3a1a15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top{background:var(--band);color:#FBF6EC}
+.wrap{max-width:760px;margin:0 auto}
+.top h1{font-size:clamp(32px,5vw,46px)}
+.top p{margin:10px 0 0;color:#EADBC2;max-width:56ch}
+.roots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:24px}
+.root small{display:block;font-size:13px;color:#EADBC2;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+.fill{height:100%;width:0;background:var(--gold);transition:width .4s ease}
+.root.on small{color:#fff;font-weight:600}
+main{padding-top:clamp(24px,4vw,40px)}
+.step{font-size:14px;color:var(--mute);margin:0 0 6px}
+.q h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;min-height:56px;cursor:pointer}
+.opt:hover{border-color:var(--green)}
+.opt:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.opt[aria-pressed=true]{border-color:var(--green);background:var(--pick)}
+.opt[aria-pressed=true] .dot{border-color:var(--green);background:radial-gradient(circle,var(--green) 45%,transparent 50%)}
+:root[data-theme=dark] .opt[aria-pressed=true],:root[data-theme=dark] .opt:hover{border-color:var(--gold)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 8px;flex-wrap:wrap}
+.btn{font:600 16px "Atkinson Hyperlegible",sans-serif;border-radius:999px;padding:13px 24px;min-height:48px;border:0;cursor:pointer;background:var(--green);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+:root[data-theme=dark] .btn{background:var(--gold);color:#13201a}
+.btn.gold{background:var(--gold);color:#13201a}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:default}
+.intro li{margin:6px 0}
+.intro ul{padding-left:20px;margin:16px 0 0}
+form{display:grid;gap:16px;max-width:520px}
+label{font-weight:600;display:grid;gap:6px}
+label span{font-weight:400;color:var(--mute);font-size:14px}
+input[type=text],input[type=email]{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--green)}
+.err{color:var(--clay);font-size:14px;min-height:1em;margin:0}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,40px);align-items:center}
+.big{font-size:clamp(72px,12vw,112px);color:var(--green)}
+:root[data-theme=dark] .big{color:var(--gold)}
+.big sup{font-size:.35em;vertical-align:top;margin-left:4px}
+.stage{font:600 20px "Atkinson Hyperlegible",sans-serif;margin:4px 0 10px}
+.fig{position:relative;min-height:320px;background:var(--soil);border-radius:16px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 13px "Atkinson Hyperlegible",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soil);stroke-width:4px}
+.rows{margin:28px 0 0;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:12px;align-items:center}
+.row b{font-weight:500}
+.row .track{height:12px;background:var(--line)}
+.row .fill{background:var(--green)}
+.row .fill{background:var(--leaf)}:root[data-theme=dark] .row .fill{background:#6fae8c}
+.row.gap .fill{background:var(--clay)}
+.row.gap b{color:var(--clay);font-weight:700}
+.row span{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gapbox{margin-top:28px;border-left:4px solid var(--clay);background:var(--soil);border-radius:0 12px 12px 0;padding:18px 20px}
+.gapbox h2{font-size:26px;margin-bottom:8px}
+.gapbox p{margin:8px 0}
+.cta{background:var(--band);color:#FBF6EC;border-radius:16px;padding:24px;margin-top:28px}
+.cta h2{font-size:clamp(26px,3.4vw,34px)}
+.cta p{color:#EADBC2;margin:10px 0 18px;max-width:60ch}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.cta .note{color:#EADBC2}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.hide{display:none!important}
+.landing{background:radial-gradient(60% 50% at 0% 85%,light-dark(#fbe3d6,#2a1512),transparent 70%),radial-gradient(45% 40% at 100% 0%,light-dark(#fdebe1,#2a1512),transparent 70%),light-dark(#fffdfb,#140c0a)}
+.hero{text-align:center;max-width:1000px;margin:0 auto;padding:clamp(16px,4vw,48px) 0 clamp(32px,6vw,80px);font-family:Archivo,system-ui,sans-serif}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:18px}
+.brand svg{width:26px;height:26px}
+.pill{display:inline-flex;align-items:center;gap:12px;border:1.5px solid light-dark(#e9e2dc,#3a2a26);background:light-dark(#fff,#1c1210);border-radius:999px;padding:11px 24px;font-weight:800;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+.pill i,.vtag i{width:9px;height:9px;border-radius:50%;background:#D9481F;flex:none}
+.hero h1{font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:clamp(40px,7.4vw,92px);line-height:1.02;letter-spacing:-.035em;color:light-dark(#1d1d1d,#fff);margin:30px auto 26px;max-width:14ch}
+.hero h1 mark{background:#D9481F;color:#fff;padding:0 .12em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.promise{font-size:clamp(18px,2.3vw,24px);line-height:1.45;max-width:46ch;margin:0 auto;color:light-dark(#3a3a3a,#d8cfc8)}
+.promise em{color:#D9481F;font-style:italic;font-weight:500}
+.promise b{color:light-dark(#1d1d1d,#fff);font-weight:800}
+.video{max-width:620px;margin:34px auto 0;border-radius:22px;overflow:hidden;background:light-dark(#f8e6df,#2a1512);box-shadow:0 20px 50px -30px rgba(80,30,20,.45)}
+.vtag{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px;font-weight:800;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+.vbox{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,#5a2a20,#24100c)}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;color:#f3e4dc;padding:16px;font-weight:500}
+.play{width:84px;height:58px;border-radius:14px;background:#D9481F;display:grid;place-items:center}
+.play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.go{margin-top:clamp(32px,5vw,48px);font:800 19px Archivo,system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;padding:24px 56px;min-height:72px;background:#D9481F!important;color:#fff!important;box-shadow:0 18px 36px -16px rgba(217,72,31,.75)}
+.go:hover{background:#c23d17!important}
+.checks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 32px;margin:22px 0 0;padding:0;list-style:none;color:light-dark(#555,#c9bdb5);font-size:17px}
+.checks li::before{content:"✓";color:#D9481F;font-weight:800;margin-right:9px}
+.order{margin:28px 0 0}
+.order h2{font-size:clamp(26px,3.4vw,32px);margin-bottom:6px}
+.order ol{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;counter-reset:o}
+.order li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;counter-increment:o}
+.order li::before{content:counter(o);width:36px;height:36px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-weight:700}
+.order li.first{border-color:var(--clay)}
+.order li.first::before{background:var(--clay)}
+.order li b{display:block}
+.order li small{color:var(--mute);white-space:nowrap;font-weight:700;padding-top:2px}
+@media(max-width:600px){.res{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) 3.2em}.row .track{grid-column:1/-1;grid-row:2}.roots small{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top hide" id="top">
+  <div class="wrap">
+    <h1 style="font-size:clamp(26px,3.6vw,34px)">The Roots Assessment</h1>
+    <div class="roots" id="roots"></div>
+  </div>
+</header>
+
+<main class="band landing" id="main" style="padding-top:clamp(20px,4vw,40px)">
+  <div class="wrap">
+    <section id="intro" class="hero">
+      <a class="brand" href="index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#1D2B64"/><path d="M17 5 29 17 17 29 5 17Z" fill="#E3A72F"/><path d="M17 11 23 17 17 23 11 17Z" fill="#1D2B64"/><rect x="15.5" y="15.5" width="3" height="3" fill="#2E6B45"/></svg>Build With Ada</a>
+      <div><span class="pill"><i></i>Free 2-minute Roots Assessment</span></div>
+      <h1>Find out what's stopping you from living the <mark>life of your dreams</mark></h1>
+      <p class="promise">Ten quick questions reveal <em>what's holding you back</em> from moving home or investing in Africa, and <b>the order to fix it in</b>, whether you're just dreaming or ready to book your ticket.</p>
+      <div class="video hide" id="video">
+        <div class="vtag"><i></i>Watch this before you start</div>
+        <div class="vbox" id="vbox"><div class="vph"><span class="play"></span><span>Ada's 60-second intro video goes here</span></div></div>
+      </div>
+      <button class="btn go" id="start">Start the assessment &nbsp;&rarr;</button>
+      <ul class="checks"><li>100% free</li><li>Under 2 minutes</li><li>Instant results</li></ul>
+    </section>
+
+    <section id="quiz" class="q hide" aria-live="polite">
+      <p class="step" id="step"></p>
+      <h2 id="qtext"></h2>
+      <p class="hint" id="qhint"></p>
+      <div class="opts" id="opts" role="group"></div>
+      <div class="nav">
+        <button class="btn ghost" id="back">Back</button>
+        <button class="btn" id="next" disabled>Next</button>
+      </div>
+    </section>
+
+    <section id="contact" class="hide">
+      <p class="step">Last step</p>
+      <h2 style="font-size:clamp(26px,3.6vw,34px);margin-bottom:8px">Where should we send your results?</h2>
+      <p class="hint">We review your answers before your free call so we can spend all 20 minutes on your plan.</p>
+      <form id="cform" novalidate>
+        <label for="fname">First name<input type="text" id="fname" autocomplete="given-name" required></label>
+        <label for="email">Email<input type="email" id="email" autocomplete="email" required></label>
+        <label for="lives">Where do you live now? <span>Optional</span><input type="text" id="lives" autocomplete="country-name"></label>
+        <label class="check" for="ok"><input type="checkbox" id="ok"> Send me my results and emails from Build With Ada, and share my answers with the team so they can prepare for my call. Unsubscribe any time.</label>
+        <p class="err" id="ferr"></p>
+        <div class="nav" style="margin:0"><button type="button" class="btn ghost" id="cback">Back</button><button class="btn gold" type="submit" id="csub">See my results</button></div>
+      </form>
+    </section>
+
+    <section id="results" class="hide">
+      <div class="res">
+        <div>
+          <p class="step" id="hello"></p>
+          <div class="big" id="score">0<sup>%</sup></div>
+          <p class="stage" id="stage"></p>
+          <p id="stageText" style="margin:0"></p>
+        </div>
+        <div class="fig" id="treeFig"><svg id="tree" role="img" aria-label="A tree whose five roots show your score in each area"></svg></div>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="gapbox" id="gapbox"></div>
+      <div class="order"><h2>Your order to fix it</h2><p class="hint" style="margin:0">Work from the top. Each root holds up the next, so fixing them in this order saves time and money.</p><ol id="order"></ol></div>
+      <div class="cta">
+        <h2>Book your free 20-minute call</h2>
+        <p>We read your assessment before we meet. On the call we walk through your order to fix it and set your first three steps. No pressure, and no referrals to providers: we teach you how to check them yourself.</p>
+        <div class="acts">
+          <a class="btn gold" id="book" href="#" target="_blank" rel="noopener">Book my free call</a>
+          <button class="btn ghost" id="copy" style="color:#FBF6EC;border-color:rgba(255,255,255,.35)">Copy my answers</button>
+        </div>
+        <p class="note" id="copyNote">Paste your answers into the booking form so we can prepare.</p>
+      </div>
+      <div class="nav"><button class="btn ghost" id="redo">Retake the assessment</button></div>
+    </section>
+  </div>
+</main>
+
+<script src="firebase-config.js"></script>
+<script>
+{
+const BOOK_URL = "https://calendar.app.google/GzN9zXCRcqQwDSg39"; // set to the real booking link, for example a Calendly page
+const VIDEO_URL = ""; // set to Ada's intro video embed link, for example https://www.youtube.com/embed/VIDEO_ID
+const AREAS = [
+  {k:"goal",fix:"Write your goal in one sentence and set a target date.",name:"Goal and timeline",short:"Goal",
+   gap:"Your goal is still a wish more than a plan. Without a clear why and a date, every other decision drifts.",
+   call:"On your call we turn your goal into one sentence and a target date you can work backward from."},
+  {k:"country",fix:"Narrow to one country and test daily life there, in person or from home.",name:"Country choice",short:"Country",
+   gap:"You have not settled where, or you are working from an old picture of daily life there.",
+   call:"On your call we narrow your options and list what to check on a scouting trip or from home."},
+  {k:"money",fix:"Build a real budget with a buffer and a plan for income.",name:"Budget and money",short:"Money",
+   gap:"The numbers are not clear yet: what it costs, what you have, and how you will earn once there.",
+   call:"On your call we sketch a first budget with a buffer and look at how you will support yourself."},
+  {k:"docs",fix:"Map your visa route and get every key document ready.",name:"Documents and visa",short:"Papers",
+   gap:"Your paperwork route is unclear. This is where most moves stall and where people get overcharged.",
+   call:"On your call we map the documents you need and the questions to ask before you pay anyone."},
+  {k:"mind",fix:"Get your people on side and build your checklist for vetting professionals.",name:"Mindset and support",short:"Support",
+   gap:"The plan is carrying doubt, little support around you, or no way to check who to trust.",
+   call:"On your call we name what is holding you back and start your checklist for vetting professionals."}
+];
+const O = (a,b,c,d)=>[a,b,c,d];
+const QS = [
+  {a:0,t:"How clear is your goal?",h:"Moving home, investing from abroad, or both.",o:O("I am still exploring the idea","I know I want to move or invest, but the details are fuzzy","I know exactly what I want and why","My goal is written down with milestones")},
+  {a:0,t:"Do you have a target date?",o:O("No date yet, someday","A rough year","A target month or season","A date, with steps planned backward from it")},
+  {a:1,t:"Have you chosen a country?",o:O("Not yet","I am torn between a few","One country, still deciding on the city or region","Country and city chosen")},
+  {a:1,t:"How well do you know daily life there today?",h:"Cost of living, safety, work, schools, healthcare.",o:O("Not well, I know it from family stories or years ago","Some things, from news and social media","Fairly well, I have researched the practical side","Very well, I have current, first-hand information")},
+  {a:2,t:"Do you know what the move or investment will cost?",o:O("No idea yet","A rough guess","An estimated budget","A detailed budget with a buffer")},
+  {a:2,t:"How much of that have you set aside?",o:O("Nothing yet","Some, less than a quarter","About half","Most or all of it, plus an emergency fund")},
+  {a:3,t:"Do you know which visa, residency or citizenship route applies to you?",o:O("No","I have heard of a few options","I know my route and its requirements","I have started or finished the process")},
+  {a:3,t:"Are your key documents ready?",h:"Passport, birth certificate, marriage and degree certificates, records.",o:O("I am not sure what I need","Some are missing or expired","Most are ready","All are ready, with certified copies")},
+  {a:4,t:"How do you feel when you think about the move?",o:O("Mostly anxious or stuck","Excited but overwhelmed","Hopeful, with some doubts","Calm and committed")},
+  {a:4,t:"How would you check a lawyer, agent or builder before trusting them?",o:O("I would go with whoever is recommended","I would ask friends or family there","I would check some credentials","I have a checklist of questions and checks I use")}
+];
+const $ = id=>document.getElementById(id);
+let ans = Array(QS.length).fill(null), i = 0, who = {};
+try{const s=JSON.parse(localStorage.getItem("roots-assess")||"null");if(s&&Array.isArray(s.ans)&&s.ans.length===QS.length){ans=s.ans;i=Math.min(s.i||0,QS.length-1)}}catch(e){}
+const save=()=>{try{localStorage.setItem("roots-assess",JSON.stringify({ans,i}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const areaPct=a=>{const qs=QS.map((q,n)=>q.a===a?n:-1).filter(n=>n>=0);return Math.round(qs.reduce((s,n)=>s+(ans[n]??0),0)/(qs.length*3)*100)};
+const answered=a=>QS.filter((q,n)=>q.a===a&&ans[n]!==null).length/QS.filter(q=>q.a===a).length;
+
+function show(id){for(const s of ["intro","quiz","contact","results"])$(s).classList.toggle("hide",s!==id);$("top").classList.toggle("hide",id==="intro");$("main").classList.toggle("landing",id==="intro");window.scrollTo({top:0})}
+function drawRoots(cur){$("roots").innerHTML=AREAS.map((A,a)=>`<div class="root${a===cur?" on":""}"><small>${A.short}</small><div class="track"><div class="fill" style="width:${answered(a)*100}%"></div></div></div>`).join("")}
+
+function renderQ(){
+  const q=QS[i];
+  $("step").textContent=`Question ${i+1} of ${QS.length} · ${AREAS[q.a].name}`;
+  $("qtext").textContent=q.t;
+  $("qhint").textContent=q.h||"Choose the answer closest to where you are today.";
+  $("opts").innerHTML=q.o.map((t,v)=>`<button class="opt" data-v="${v}" aria-pressed="${ans[i]===v}"><span class="dot"></span><span>${esc(t)}</span></button>`).join("");
+  $("next").disabled=ans[i]===null;
+  $("next").textContent=i===QS.length-1?"Finish":"Next";
+  drawRoots(q.a);
+}
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;ans[i]=+b.dataset.v;save();renderQ();setTimeout(go,260)});
+function go(){if(ans[i]===null)return;if(i<QS.length-1){i++;save();renderQ()}else{show("contact");drawRoots(-1);$("fname").focus()}}
+$("next").onclick=go;
+$("back").onclick=()=>{if(i>0){i--;save();renderQ()}else show("intro")};
+$("start").onclick=()=>{i=Math.max(0,ans.findIndex(v=>v===null));if(i<0)i=0;show("quiz");renderQ()};
+$("cback").onclick=()=>{i=QS.length-1;show("quiz");renderQ()};
+document.addEventListener("keydown",e=>{if($("quiz").classList.contains("hide"))return;const n=+e.key;if(n>=1&&n<=4){ans[i]=n-1;save();renderQ()}else if(e.key==="Enter"&&ans[i]!==null&&e.target.tagName!=="BUTTON")go()});
+
+$("cform").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const fname=$("fname").value.trim(),email=$("email").value.trim();
+  if(!fname){$("ferr").textContent="Please add your first name.";$("fname").focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$("ferr").textContent="Please check your email address.";$("email").focus();return}
+  if(!$("ok").checked){$("ferr").textContent="Please tick the box so we can send your results and prepare for your call.";return}
+  who={fname,email,lives:$("lives").value.trim()};
+  $("csub").disabled=true;$("ferr").textContent="Working out your score...";
+  try{await saveLead()}catch(err){console.error(err);$("ferr").textContent="Something went wrong saving your answers. Please try again.";$("csub").disabled=false;return}
+  $("ferr").textContent="";$("csub").disabled=false;
+  if(window.fbq)window.fbq("track","Lead",{content_name:"Roots Assessment"});
+  results();
+});
+function summary(){const pcts=AREAS.map((A,a)=>areaPct(a)),total=Math.round(pcts.reduce((s,p)=>s+p,0)/pcts.length),gi=pcts.indexOf(Math.min(...pcts));return {pcts,total,gi}}
+async function saveLead(){
+  const cfg=window.MBA_FIREBASE;
+  if(!cfg||!cfg.apiKey){console.warn("Firebase is not configured yet: assessment not saved.");return}
+  const V="10.12.2";
+  const {initializeApp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+  const {getFirestore,collection,addDoc,serverTimestamp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+  const db=getFirestore(initializeApp(cfg));
+  const {pcts,total,gi}=summary();
+  const base={name:who.fname.slice(0,80),email:who.email.slice(0,200),source:"roots-assessment",consent:true,page:location.pathname.slice(0,200),createdAt:serverTimestamp()};
+  if(who.lives)base.city=who.lives.slice(0,60);
+  const full=Object.assign({},base,{score:total,gap:AREAS[gi].name,areas:Object.fromEntries(AREAS.map((A,a)=>[A.k,pcts[a]])),answers:QS.map((q,n)=>(q.t+" "+(q.o[ans[n]]??"")).slice(0,300))});
+  try{await addDoc(collection(db,"leads"),full)}
+  catch(err){console.warn("Saving the full assessment failed, saving the contact only:",err);await addDoc(collection(db,"leads"),base)}
+}
+
+let draw=()=>{};
+function results(){
+  const pcts=AREAS.map((A,a)=>areaPct(a));
+  const total=Math.round(pcts.reduce((s,p)=>s+p,0)/pcts.length);
+  const gi=pcts.indexOf(Math.min(...pcts));
+  const st=total>=70?["Ready to root","Your foundations are strong. The work now is sequencing and avoiding costly mistakes."]:total>=40?["Planning stage","You have real pieces in place. A few gaps could slow you down or cost you money if left alone."]:["Dreaming stage","The desire is there and that matters. Now it needs structure, numbers and a date."];
+  $("hello").textContent=`${who.fname}, your readiness score`;
+  $("score").innerHTML=`${total}<sup>%</sup>`;
+  $("stage").textContent=st[0];$("stageText").textContent=st[1];
+  $("rows").innerHTML=AREAS.map((A,a)=>`<div class="row${a===gi?" gap":""}"><b>${A.name}</b><div class="track"><div class="fill" style="width:${pcts[a]}%"></div></div><span>${pcts[a]}%</span></div>`).join("");
+  const G=AREAS[gi];
+  const ord=AREAS.map((A,a)=>a).sort((x,y)=>pcts[x]-pcts[y]||x-y);
+  $("order").innerHTML=ord.map((a,n)=>`<li class="${n===0?"first":""}"><div><b>${AREAS[a].name}</b>${AREAS[a].fix}</div><small>${pcts[a]}%</small></li>`).join("");
+  $("gapbox").innerHTML=`<p class="step">Your biggest gap</p><h2>${G.name}</h2><p>${G.gap}</p><p><b>${G.call}</b></p>`;
+  if(BOOK_URL.startsWith("https://")){$("book").href=BOOK_URL}else{$("book").removeAttribute("href");$("book").setAttribute("aria-disabled","true");$("book").textContent="Booking link coming soon"}
+  draw=()=>drawTree(pcts,gi);
+  show("results");drawRoots(-1);draw();
+}
+
+const fig=$("treeFig"),svg=$("tree");
+function drawTree(p,gi){
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+  const gy=H*.42,cx=W/2,col="#1F4D3A";
+  const angs=[-62,-32,0,32,62],maxL=Math.min(H-gy-28,W*.42);
+  let roots="",labels="";
+  p.forEach((v,a)=>{
+    const L=Math.max(18,maxL*v/100),r=angs[a]*Math.PI/180,ex=cx+Math.sin(r)*L*(W<420?1.1:1.5),ey=gy+Math.cos(r)*L;
+    const c=a===gi?"var(--clay)":"#7a5230",w=a===gi?5:3+v/30;
+    roots+=`<path d="M${cx},${gy} Q${cx+(ex-cx)*.25},${gy+(ey-gy)*.75} ${ex},${ey}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="${a===gi?6:4}" fill="${c}"/>`;
+    const lx=Math.min(W-8,Math.max(8,ex)),anchor=ex<cx-10?"start":ex>cx+10?"end":"middle";
+    labels+=`<text x="${anchor==="start"?Math.max(8,ex-4):anchor==="end"?Math.min(W-8,ex+4):lx}" y="${Math.min(H-8,ey+20)}" text-anchor="${anchor}">${AREAS[a].short} ${v}%</text>`;
+  });
+  const cr=Math.min(W*.2,gy*.42);
+  svg.innerHTML=`<rect x="0" y="0" width="${W}" height="${gy}" fill="var(--bg)"/><rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="var(--soil)"/><line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="#7a5230" stroke-width="2"/>`+
+  `<rect x="${cx-9}" y="${gy-cr*1.1}" width="18" height="${cr*1.1+2}" rx="4" fill="#7a5230"/>`+
+  `<circle cx="${cx-cr*.55}" cy="${gy-cr*1.25}" r="${cr*.7}" fill="${col}" opacity=".85"/><circle cx="${cx+cr*.55}" cy="${gy-cr*1.3}" r="${cr*.72}" fill="${col}" opacity=".85"/><circle cx="${cx}" cy="${gy-cr*1.75}" r="${cr*.8}" fill="${col}"/><circle cx="${cx-cr*.2}" cy="${gy-cr*1.95}" r="${cr*.3}" fill="#6fae8c" opacity=".55"/><circle cx="${cx+cr*.45}" cy="${gy-cr*1.5}" r="${cr*.12}" fill="var(--gold)"/><circle cx="${cx-cr*.6}" cy="${gy-cr*1.1}" r="${cr*.1}" fill="var(--gold)"/>`+
+  roots+labels;
+}
+const ro=new ResizeObserver(()=>draw());ro.observe(fig);
+
+$("copy").onclick=async()=>{
+  const pcts=AREAS.map((A,a)=>areaPct(a)),total=Math.round(pcts.reduce((s,p)=>s+p,0)/5),gi=pcts.indexOf(Math.min(...pcts));
+  const txt=[`Roots Assessment: ${who.fname} (${who.email})${who.lives?", lives in "+who.lives:""}`,`Readiness: ${total}%. Biggest gap: ${AREAS[gi].name}`,...AREAS.map((A,a)=>`${A.name}: ${pcts[a]}%`),"",...QS.map((q,n)=>`${q.t} ${q.o[ans[n]]??"(no answer)"}`)].join("\n");
+  try{await navigator.clipboard.writeText(txt);$("copyNote").textContent="Copied. Paste it into the booking form."}catch(e){$("copyNote").textContent="Copy did not work here. Select your answers above and copy them by hand."}
+};
+$("redo").onclick=()=>{ans=Array(QS.length).fill(null);i=0;save();show("intro");drawRoots(-1)};
+if(VIDEO_URL.startsWith("https://")){$("video").classList.remove("hide");const f=document.createElement("iframe");f.src=VIDEO_URL;f.title="Intro from Ada";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;$("vbox").replaceChildren(f)}
+drawRoots(-1);
+}
+</script>
+</body>
+</html>

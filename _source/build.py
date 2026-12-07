@@ -228,7 +228,6 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     shutil.copy(os.path.join(ROOT, "styles.css"), OUT)
-    shutil.copy(os.path.join(ROOT, "quiz.js"), OUT)
     for f in ("cost-calculator.js", "firebase-config.js", "waitlist.js", "email-check.js", "guide-gate.js"):
         shutil.copy(os.path.join(ROOT, f), OUT)
     for f in ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png"):
@@ -258,9 +257,8 @@ def main():
           "brand": {"@type": "Brand", "name": "Move Back to Africa"},
           "offers": {"@type": "Offer", "price": "37.00", "priceCurrency": "USD", "url": WORKBOOK,
                      "availability": "https://schema.org/InStock"}}, image="img/cover-move-back.jpg")
-    page("quiz.html", "Are You Ready to Move Back to Africa? Free Readiness Quiz",
-         "Answer 11 quick questions and get your move-back readiness score, plus the areas to fix first.",
-         read("quiz.html") + '<script src="quiz.js"></script>', "quiz.html")
+    # The Roots Assessment: standalone audit-style quiz page (saves to Firestore leads, source "roots-assessment").
+    shutil.copy(os.path.join(ROOT, "quiz.html"), OUT)
     # The calculator page is frozen during the Facebook ad test: same HTML and its own copy of the old stylesheet.
     shutil.copy(os.path.join(ROOT, "frozen", "cost-of-living-in-africa.html"), OUT)
     shutil.copy(os.path.join(ROOT, "calc-legacy.css"), OUT)
