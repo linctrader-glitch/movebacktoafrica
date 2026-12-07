@@ -189,6 +189,40 @@ def read(name):
         return f.read().replace("{STAN}", WORKBOOK).replace("{SKILLFINDER}", SKILLFINDER + "&amp;utm_campaign=home").replace("{WAITLIST}", waitlist)
 
 
+def job_board():
+    """Renders the /jobs job board from jobs.json (the weekly scheduled update edits only that file)."""
+    from html import escape as e
+    data = json.load(open(os.path.join(ROOT, "jobs.json"), encoding="utf-8"))
+    out = [f'''  <section class="jobs-board" id="more-jobs" aria-labelledby="more-jobs-h">
+  <p class="kicker">Updated {e(data["checked_on"])}</p>
+  <h2 id="more-jobs-h">More jobs you can apply for now</h2>
+  <p>Every listing below was posted in the last six months, checked on {e(data["checked_on"])}. Jobs close fast, so open each one to confirm it's still taking applications.</p>
+''']
+    for sec in data["sections"]:
+        if not sec["jobs"]:
+            continue
+        out.append(f'  <h3>{e(sec["heading"])}</h3>\n  <ul class="jobs-list">\n')
+        for j in sec["jobs"]:
+            links = "".join(f'<a href="{e(l["url"])}" target="_blank" rel="noopener">{e(l["label"])}</a>' for l in j["links"])
+            out.append(f'''    <li>
+      <p class="job-meta">{e(j["posted"])} · {e(j["location"])} · <span class="job-pay">{e(j["pay_or_deadline"])}</span></p>
+      <p class="job-title"><strong>{e(j["employer"])}</strong> · {e(j["title"])}</p>
+      <p>{e(j["summary"])}</p>
+      <p class="job-links">{links}</p>
+    </li>
+''')
+        out.append("  </ul>\n")
+    out.append(JOB_BOARD_TAIL + "  </section>\n")
+    return "".join(out), data
+
+JOB_BOARD_TAIL = """  <h3>Search LinkedIn yourself</h3>
+  <p>These links show remote LinkedIn jobs posted in the last 30 days:</p>
+  <p class="job-links"><a href="https://www.linkedin.com/jobs/search/?keywords=remote&amp;location=Nigeria&amp;f_TPR=r2592000&amp;f_WT=2" target="_blank" rel="noopener">Nigeria</a><a href="https://www.linkedin.com/jobs/search/?keywords=remote&amp;location=Ghana&amp;f_TPR=r2592000&amp;f_WT=2" target="_blank" rel="noopener">Ghana</a><a href="https://www.linkedin.com/jobs/search/?keywords=remote&amp;location=Kenya&amp;f_TPR=r2592000&amp;f_WT=2" target="_blank" rel="noopener">Kenya</a><a href="https://www.linkedin.com/jobs/search/?keywords=remote&amp;location=South%20Africa&amp;f_TPR=r2592000&amp;f_WT=2" target="_blank" rel="noopener">South Africa</a><a href="https://www.linkedin.com/jobs/search/?keywords=remote%20worldwide&amp;f_TPR=r2592000&amp;f_WT=2" target="_blank" rel="noopener">Worldwide</a></p>
+  <p class="job-links"><a href="https://www.unjobnet.org/countries/nigeria" target="_blank" rel="noopener">UN and NGO jobs in Nigeria</a><a href="https://reliefweb.int/jobs" target="_blank" rel="noopener">ReliefWeb development jobs</a><a href="https://weworkremotely.com/100-percent-remote-jobs" target="_blank" rel="noopener">Worldwide remote jobs</a></p>
+  <p class="form-note">Never pay a fee to apply for a job. Real employers don't ask for money, and international organisations never do.</p>
+"""
+
+
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
@@ -359,10 +393,11 @@ def main():
                "Ask who will buy, at what price and how often. Find out what customers pay today, what it costs to serve them and who will manage the day-to-day work, and use a trial stay to meet customers and test the idea."),
           ], "img/training-audience.jpg")
 
-    # Free email-gated PDF. Short URL for live streams: movebacktoafrica.com/jobs
+    # Job board + free email-gated checklist. Short URL for live streams: movebacktoafrica.com/jobs
+    board, jobdata = job_board()
     page("jobs/index.html", "Thinking of Moving Back? Explore International Development Jobs in Africa and Remote Jobs",
          "Recent international development jobs in Africa and remote jobs you can do while living in Africa, updated December 2026, plus a free Job Offer Checklist.",
-         read("job-pay-guide.html"), "guides/index.html",
+         read("job-pay-guide.html").replace("{JOBBOARD}", board).replace("Updated December 6, 2026", "Updated " + jobdata["checked_on"]), "guides/index.html",
          {"@context": "https://schema.org", "@type": "Article", "headline": "Thinking of Moving Back? Explore International Development Jobs in Africa and Remote Jobs",
           "datePublished": "2026-12-04", "publisher": {"@type": "Organization", "name": "Move Back to Africa"},
           "image": DOMAIN + "/img/share-job-pay-guide.jpg"}, image="img/share-job-pay-guide.jpg")
@@ -380,7 +415,7 @@ def main():
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
-            mod = "2026-12-06" if u == "jobs/" else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
+            mod = jobdata["checked_on_iso"] if u == "jobs/" else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
             f.write(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{mod}</lastmod></url>\n")
         f.write("</urlset>\n")
     with open(os.path.join(OUT, "CNAME"), "w") as f:
