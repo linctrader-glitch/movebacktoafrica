@@ -104,7 +104,7 @@ def responsive(html):
     return re.sub(r'<img [^>]*?src="((?:\.\./)*)img/([a-z0-9-]+)\.(jpg|png)"[^>]*>', rep, html)
 
 
-def page(path, title, description, body, current=None, jsonld=None, image="img/share-home.jpg"):
+def page(path, title, description, body, current=None, jsonld=None, image="img/share-home-v2.jpg"):
     depth = path.count("/")
     pre = "../" * depth
     nav = "".join(
