@@ -391,6 +391,20 @@ def main():
                "Ask who will buy, at what price and how often. Find out what customers pay today, what it costs to serve them and who will manage the day-to-day work, and use a trial stay to meet customers and test the idea."),
           ], "img/training-audience.jpg")
 
+    guide("safest-african-countries-for-women-over-60.html",
+          "Safety and Comfort in 8 African Countries: A Comparison for Women Over 60",
+          "Ghana, Senegal, Rwanda, Kenya, Tanzania, Côte d'Ivoire, Nigeria and Uganda compared on safety, hospitals, residency and English for women over 60. Checked December 2026.",
+          "article-safety-60.html", [
+              ("What is the safest country in Africa for a woman over 60 to live?",
+               "Of the 8 countries compared here, Senegal has the lowest U.S. travel advisory (Level 1) and Ghana is the easiest all-round choice for English speakers. Both rank in the top 10 most peaceful countries in Africa in the 2026 Global Peace Index. Safety also depends on the neighbourhood you choose, so visit first."),
+              ("Which African country has the best hospitals for retirees?",
+               "Of these 8, Kenya has the strongest private hospitals, led by Aga Khan University Hospital in Nairobi. Rwanda, Ghana and Nigeria have good private care in their main cities. Wherever you go, live close to a good private hospital and buy insurance that includes medical evacuation."),
+              ("Is it safe for a single woman to retire in Africa?",
+               "Many single women live safely and comfortably in Africa. Choose a country with a low travel advisory, start in a secure building, use a driver you trust, find a community early and do a 2 to 3 month trial stay before you move for good."),
+              ("Why is Uganda rated Level 4 if the Ebola outbreak there is over?",
+               "The U.S. raised Uganda to Level 4 in May 2026 because of the Ebola outbreak in the region. Uganda's last patient was released in July 2026, but the advisory had not been lowered as of mid-December. Check the State Department page for the current level."),
+          ], "img/city-aerial.jpg", date="2026-12-14")
+
     # Job board + free email-gated checklist. Short URL for live streams: movebacktoafrica.com/jobs
     board, jobdata = job_board()
     page("jobs/index.html", "Thinking of Moving Back? Explore International Development Jobs in Africa and Remote Jobs",
@@ -409,11 +423,11 @@ def main():
             "guides/where-should-i-move-in-africa.html",
             "guides/moving-back-to-africa-questions-2026.html",
             "guides/trust-family-with-money-back-home.html",
-            "guides/how-will-i-earn-a-living-after-moving-back-to-africa.html", "jobs/"]
+            "guides/how-will-i-earn-a-living-after-moving-back-to-africa.html", "guides/safest-african-countries-for-women-over-60.html", "jobs/"]
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
-            mod = jobdata["checked_on_iso"] if u == "jobs/" else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
+            mod = jobdata["checked_on_iso"] if u == "jobs/" else "2026-12-14" if u.startswith("guides/safest") else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
             f.write(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{mod}</lastmod></url>\n")
         f.write("</urlset>\n")
     with open(os.path.join(OUT, "CNAME"), "w") as f:
