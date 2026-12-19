@@ -39,25 +39,25 @@ src="https://www.facebook.com/tr?id=1704784206779963&ev=PageView&noscript=1"
 /* VOICE everyday, warm and steady: a trusted guide, not a sales page
    IDEA a tree's root system: each of the 5 areas is a root, readiness is how deep the roots go
    PICTURE the question card itself while answering; on results, a tree whose 5 roots grow to each area's score
-   COLOUR matches Ada's cost calculator: maroon #4A0D0D band, gold #C9A227, cream #FBF6EC ground, leaf #1F4D3A, clay #B8442A for the biggest gap
+   COLOUR calm brand (Dec 2026): warm paper #FAF7F2 and white, mist #F2F4F8, soft ink #23273A, indigo #1D2B64 for headings and buttons, gold #E3A72F only for thin lines and the diamond
    TYPE DM Serif Display for titles and the score, Atkinson Hyperlegible for everything else, as on the calculator
    LAYOUT landing like a one-screen audit page: pill, big centred headline with one marked phrase, promise, intro video, start button, three checks; then maroon progress band over one calm question column; results put tree beside score, then the order to fix */
-:root{color-scheme:light dark;--bg:light-dark(#FBF6EC,#1c0d0b);--ink:light-dark(#2B2B2B,#f5ece0);--mute:light-dark(#6B5D4E,#c9b8a4);--green:#4A0D0D;--leaf:#1F4D3A;--band:light-dark(#4A0D0D,#3A0A0A);--gold:#C9A227;--clay:#B8442A;--soil:light-dark(#F3E7CF,#2a1714);--line:light-dark(#E7D9BD,#4a2f28);--card:light-dark(#ffffff,#24110e);--pick:light-dark(#F3E7CF,#3a1a15)}
+:root{color-scheme:light dark;--bg:light-dark(#FAF7F2,#12172b);--ink:light-dark(#23273A,#EEF0F6);--mute:light-dark(#5C6175,#B8BDD0);--green:#1D2B64;--leaf:light-dark(#8A90A6,#8A90A6);--band:light-dark(#F2F4F8,#1a2140);--gold:#E3A72F;--clay:#1D2B64;--soil:light-dark(#F2F4F8,#1a2140);--line:light-dark(#E4E6EE,#2e365a);--card:light-dark(#ffffff,#171d36);--pick:light-dark(#F2F4F8,#222a4d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
 .band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
-.top{background:var(--band);color:#FBF6EC}
+.top{background:var(--band);color:var(--ink);border-bottom:1px solid var(--line)}.top h1{color:light-dark(#1D2B64,#fff)}
 .wrap{max-width:760px;margin:0 auto}
 .top h1{font-size:clamp(32px,5vw,46px)}
-.top p{margin:10px 0 0;color:#EADBC2;max-width:56ch}
+.top p{margin:10px 0 0;color:var(--mute);max-width:56ch}
 .roots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:24px}
-.root small{display:block;font-size:13px;color:#EADBC2;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track{height:8px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
-.fill{height:100%;width:0;background:var(--gold);transition:width .4s ease}
-.root.on small{color:#fff;font-weight:600}
+.root small{display:block;font-size:13px;color:var(--mute);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:#1D2B64;transition:width .4s ease}
+.root.on small{color:var(--ink);font-weight:600}
 main{padding-top:clamp(24px,4vw,40px)}
 .step{font-size:14px;color:var(--mute);margin:0 0 6px}
 .q h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
@@ -72,8 +72,8 @@ main{padding-top:clamp(24px,4vw,40px)}
 :root[data-theme=dark] .opt[aria-pressed=true],:root[data-theme=dark] .opt:hover{border-color:var(--gold)}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 8px;flex-wrap:wrap}
 .btn{font:600 16px "Atkinson Hyperlegible",sans-serif;border-radius:999px;padding:13px 24px;min-height:48px;border:0;cursor:pointer;background:var(--green);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-:root[data-theme=dark] .btn{background:var(--gold);color:#13201a}
-.btn.gold{background:var(--gold);color:#13201a}
+:root[data-theme=dark] .btn{background:#EEF0F6;color:#1D2B64}
+.btn.gold{background:var(--green);color:#fff}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn[disabled]{opacity:.4;cursor:default}
 .intro li{margin:6px 0}
@@ -99,48 +99,48 @@ input[type=text],input[type=email]{font:inherit;font-size:16px;padding:12px 14px
 .row b{font-weight:500}
 .row .track{height:12px;background:var(--line)}
 .row .fill{background:var(--green)}
-.row .fill{background:var(--leaf)}:root[data-theme=dark] .row .fill{background:#6fae8c}
+.row .fill{background:var(--leaf)}
 .row.gap .fill{background:var(--clay)}
 .row.gap b{color:var(--clay);font-weight:700}
 .row span{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gapbox{margin-top:28px;border-left:4px solid var(--clay);background:var(--soil);border-radius:0 12px 12px 0;padding:18px 20px}
+.gapbox{margin-top:28px;border-left:3px solid var(--gold);background:var(--soil);border-radius:0 12px 12px 0;padding:18px 20px}
 .gapbox h2{font-size:26px;margin-bottom:8px}
 .gapbox p{margin:8px 0}
-.cta{background:var(--band);color:#FBF6EC;border-radius:16px;padding:24px;margin-top:28px}
+.cta{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:24px;margin-top:28px}
 .cta h2{font-size:clamp(26px,3.4vw,34px)}
-.cta p{color:#EADBC2;margin:10px 0 18px;max-width:60ch}
+.cta p{color:var(--mute);margin:10px 0 18px;max-width:60ch}
 .note{font-size:14px;color:var(--mute);margin-top:10px}
-.cta .note{color:#EADBC2}
+.cta .note{color:var(--mute)}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 .hide{display:none!important}
-.landing{background:radial-gradient(60% 50% at 0% 85%,light-dark(#fbe3d6,#2a1512),transparent 70%),radial-gradient(45% 40% at 100% 0%,light-dark(#fdebe1,#2a1512),transparent 70%),light-dark(#fffdfb,#140c0a)}
+.landing{background:light-dark(#FAF7F2,#12172b)}
 .hero{text-align:center;max-width:1000px;margin:0 auto;padding:clamp(16px,4vw,48px) 0 clamp(32px,6vw,80px);font-family:Archivo,system-ui,sans-serif}
 .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:18px}
 .brand svg{width:26px;height:26px}
-.pill{display:inline-flex;align-items:center;gap:12px;border:1.5px solid light-dark(#e9e2dc,#3a2a26);background:light-dark(#fff,#1c1210);border-radius:999px;padding:11px 24px;font-weight:800;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
-.pill i,.vtag i{width:9px;height:9px;border-radius:50%;background:#D9481F;flex:none}
-.hero h1{font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:clamp(40px,7.4vw,92px);line-height:1.02;letter-spacing:-.035em;color:light-dark(#1d1d1d,#fff);margin:30px auto 26px;max-width:14ch}
-.hero h1 mark{background:#D9481F;color:#fff;padding:0 .12em;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.promise{font-size:clamp(18px,2.3vw,24px);line-height:1.45;max-width:46ch;margin:0 auto;color:light-dark(#3a3a3a,#d8cfc8)}
-.promise em{color:#D9481F;font-style:italic;font-weight:500}
-.promise b{color:light-dark(#1d1d1d,#fff);font-weight:800}
-.video{max-width:620px;margin:34px auto 0;border-radius:22px;overflow:hidden;background:light-dark(#f8e6df,#2a1512);box-shadow:0 20px 50px -30px rgba(80,30,20,.45)}
+.pill{display:inline-flex;align-items:center;gap:12px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:11px 24px;font-weight:800;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+.pill i,.vtag i{width:9px;height:9px;background:#E3A72F;transform:rotate(45deg);flex:none}
+.hero h1{font-family:Archivo,system-ui,sans-serif;font-weight:900;font-size:clamp(40px,7.4vw,92px);line-height:1.02;letter-spacing:-.035em;color:light-dark(#1D2B64,#fff);margin:30px auto 26px;max-width:14ch}
+.hero h1 mark{background:none;color:inherit;text-decoration:underline;text-decoration-color:#E3A72F;text-decoration-thickness:3px;text-underline-offset:8px}
+.promise{font-size:clamp(18px,2.3vw,24px);line-height:1.45;max-width:46ch;margin:0 auto;color:var(--mute)}
+.promise em{color:var(--ink);font-style:normal;font-weight:700}
+.promise b{color:var(--ink);font-weight:700}
+.video{max-width:620px;margin:34px auto 0;border-radius:22px;overflow:hidden;background:var(--soil);box-shadow:0 20px 50px -30px rgba(29,43,100,.35)}
 .vtag{display:flex;justify-content:center;align-items:center;gap:12px;padding:14px;font-weight:800;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
-.vbox{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,#5a2a20,#24100c)}
+.vbox{position:relative;aspect-ratio:16/9;background:#1D2B64}
 .vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;color:#f3e4dc;padding:16px;font-weight:500}
-.play{width:84px;height:58px;border-radius:14px;background:#D9481F;display:grid;place-items:center}
+.vph{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;color:#EEF0F6;padding:16px;font-weight:500}
+.play{width:84px;height:58px;border-radius:14px;background:#E3A72F;display:grid;place-items:center}
 .play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
-.go{margin-top:clamp(32px,5vw,48px);font:800 19px Archivo,system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;padding:24px 56px;min-height:72px;background:#D9481F!important;color:#fff!important;box-shadow:0 18px 36px -16px rgba(217,72,31,.75)}
-.go:hover{background:#c23d17!important}
-.checks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 32px;margin:22px 0 0;padding:0;list-style:none;color:light-dark(#555,#c9bdb5);font-size:17px}
-.checks li::before{content:"✓";color:#D9481F;font-weight:800;margin-right:9px}
+.go{margin-top:clamp(32px,5vw,48px);font:800 19px Archivo,system-ui,sans-serif!important;letter-spacing:.14em;text-transform:uppercase;padding:24px 56px;min-height:72px;background:#1D2B64!important;color:#fff!important;box-shadow:0 18px 36px -18px rgba(29,43,100,.55)}
+.go:hover{background:#141E47!important}
+.checks{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 32px;margin:22px 0 0;padding:0;list-style:none;color:var(--mute);font-size:17px}
+.checks li::before{content:"✓";color:#1D2B64;font-weight:800;margin-right:9px}
 .order{margin:28px 0 0}
 .order h2{font-size:clamp(26px,3.4vw,32px);margin-bottom:6px}
 .order ol{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;counter-reset:o}
 .order li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;counter-increment:o}
-.order li::before{content:counter(o);width:36px;height:36px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-weight:700}
-.order li.first{border-color:var(--clay)}
+.order li::before{content:counter(o);width:36px;height:36px;border-radius:50%;background:#8A90A6;color:#fff;display:grid;place-items:center;font-weight:700}
+.order li.first{border-color:#1D2B64}
 .order li.first::before{background:var(--clay)}
 .order li b{display:block}
 .order li small{color:var(--mute);white-space:nowrap;font-weight:700;padding-top:2px}
@@ -159,7 +159,7 @@ input[type=text],input[type=email]{font:inherit;font-size:16px;padding:12px 14px
 <main class="band landing" id="main" style="padding-top:clamp(20px,4vw,40px)">
   <div class="wrap">
     <section id="intro" class="hero">
-      <a class="brand" href="index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#1D2B64"/><path d="M17 5 29 17 17 29 5 17Z" fill="#E3A72F"/><path d="M17 11 23 17 17 23 11 17Z" fill="#1D2B64"/><rect x="15.5" y="15.5" width="3" height="3" fill="#2E6B45"/></svg>Build With Ada</a>
+      <a class="brand" href="index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#1D2B64"/><path d="M17 5 29 17 17 29 5 17Z" fill="#E3A72F"/><path d="M17 11 23 17 17 23 11 17Z" fill="#1D2B64"/></svg>Build With Ada</a>
       <div><span class="pill"><i></i>Free 2-minute Roots Assessment</span></div>
       <h1>How ready are you to <mark>move back to Africa?</mark></h1>
       <p class="promise">Answer 10 quick questions to see <em>your biggest planning gap</em> and <b>what to work on first</b>.</p>
@@ -218,7 +218,7 @@ input[type=text],input[type=email]{font:inherit;font-size:16px;padding:12px 14px
         <p>Book a free 20-minute call with Ada. Pick a time that suits you, and Ada will read your assessment before you talk. Together you'll walk through your order to fix it and set your first three steps. No pressure, and no referrals to providers: you'll learn how to check them yourself.</p>
         <div class="acts">
           <a class="btn gold" id="book" href="#" target="_blank" rel="noopener">Book your free 20-minute call</a>
-          <button class="btn ghost" id="copy" style="color:#FBF6EC;border-color:rgba(255,255,255,.35)">Copy my answers</button>
+          <button class="btn ghost" id="copy">Copy my answers</button>
         </div>
         <p class="note" id="copyNote">If you book, you can paste your answers into the booking form.</p>
       </div>
@@ -341,20 +341,20 @@ function results(){
 const fig=$("treeFig"),svg=$("tree");
 function drawTree(p,gi){
   const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
-  const gy=H*.42,cx=W/2,col="#1F4D3A";
+  const gy=H*.42,cx=W/2,col="#8A90A6";
   const angs=[-62,-32,0,32,62],maxL=Math.min(H-gy-28,W*.42);
   let roots="",labels="";
   p.forEach((v,a)=>{
     const L=Math.max(18,maxL*v/100),r=angs[a]*Math.PI/180,ex=cx+Math.sin(r)*L*(W<420?1.1:1.5),ey=gy+Math.cos(r)*L;
-    const c=a===gi?"var(--clay)":"#7a5230",w=a===gi?5:3+v/30;
+    const c=a===gi?"#1D2B64":"#A9AEC0",w=a===gi?5:3+v/30;
     roots+=`<path d="M${cx},${gy} Q${cx+(ex-cx)*.25},${gy+(ey-gy)*.75} ${ex},${ey}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="${a===gi?6:4}" fill="${c}"/>`;
     const lx=Math.min(W-8,Math.max(8,ex)),anchor=ex<cx-10?"start":ex>cx+10?"end":"middle";
     labels+=`<text x="${anchor==="start"?Math.max(8,ex-4):anchor==="end"?Math.min(W-8,ex+4):lx}" y="${Math.min(H-8,ey+20)}" text-anchor="${anchor}">${AREAS[a].short} ${v}%</text>`;
   });
   const cr=Math.min(W*.2,gy*.42);
-  svg.innerHTML=`<rect x="0" y="0" width="${W}" height="${gy}" fill="var(--bg)"/><rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="var(--soil)"/><line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="#7a5230" stroke-width="2"/>`+
-  `<rect x="${cx-9}" y="${gy-cr*1.1}" width="18" height="${cr*1.1+2}" rx="4" fill="#7a5230"/>`+
-  `<circle cx="${cx-cr*.55}" cy="${gy-cr*1.25}" r="${cr*.7}" fill="${col}" opacity=".85"/><circle cx="${cx+cr*.55}" cy="${gy-cr*1.3}" r="${cr*.72}" fill="${col}" opacity=".85"/><circle cx="${cx}" cy="${gy-cr*1.75}" r="${cr*.8}" fill="${col}"/><circle cx="${cx-cr*.2}" cy="${gy-cr*1.95}" r="${cr*.3}" fill="#6fae8c" opacity=".55"/><circle cx="${cx+cr*.45}" cy="${gy-cr*1.5}" r="${cr*.12}" fill="var(--gold)"/><circle cx="${cx-cr*.6}" cy="${gy-cr*1.1}" r="${cr*.1}" fill="var(--gold)"/>`+
+  svg.innerHTML=`<rect x="0" y="0" width="${W}" height="${gy}" fill="var(--bg)"/><rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="var(--soil)"/><line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="#E3A72F" stroke-width="1.5"/>`+
+  `<rect x="${cx-9}" y="${gy-cr*1.1}" width="18" height="${cr*1.1+2}" rx="4" fill="#A9AEC0"/>`+
+  `<circle cx="${cx-cr*.55}" cy="${gy-cr*1.25}" r="${cr*.7}" fill="${col}" opacity=".85"/><circle cx="${cx+cr*.55}" cy="${gy-cr*1.3}" r="${cr*.72}" fill="${col}" opacity=".85"/><circle cx="${cx}" cy="${gy-cr*1.75}" r="${cr*.8}" fill="${col}"/><circle cx="${cx-cr*.2}" cy="${gy-cr*1.95}" r="${cr*.3}" fill="#C9CEDD" opacity=".7"/><circle cx="${cx+cr*.45}" cy="${gy-cr*1.5}" r="${cr*.12}" fill="var(--gold)"/><circle cx="${cx-cr*.6}" cy="${gy-cr*1.1}" r="${cr*.1}" fill="var(--gold)"/>`+
   roots+labels;
 }
 const ro=new ResizeObserver(()=>draw());ro.observe(fig);

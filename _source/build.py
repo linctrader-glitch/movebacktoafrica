@@ -14,8 +14,7 @@ FACEBOOK = "https://www.facebook.com/buildwithada/"
 SKILLFINDER = "https://theskillfinder.netlify.app/?utm_source=movebacktoafrica&amp;utm_medium=website"
 
 MARK = """<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#1D2B64"/>
-<path d="M17 5 29 17 17 29 5 17Z" fill="#E3A72F"/><path d="M17 11 23 17 17 23 11 17Z" fill="#1D2B64"/>
-<rect x="15.5" y="15.5" width="3" height="3" fill="#2E6B45"/></svg>"""
+<path d="M17 5 29 17 17 29 5 17Z" fill="#E3A72F"/><path d="M17 11 23 17 17 23 11 17Z" fill="#1D2B64"/></svg>"""
 
 STAN_TRACK = r"""<script>
 (function () {

@@ -2,14 +2,18 @@
    White space, one serif for headings, one sans for reading,
    and a single accent: the calculator's maroon, with gold used sparingly. */
 :root {
-  --ink: #1C1A17;
-  --muted: #5E5850;
-  --line: #E7E1D6;
+  /* Calm brand (Dec 2026): ~75% warm paper and white, ~20% soft ink and mist,
+     ~4% indigo (logo, headings, buttons, table header, footer), ~1% gold (diamond, one button, thin lines). */
+  --ink: #23273A;
+  --muted: #5C6175;
+  --line: #E4E6EE;
   --paper: #FFFFFF;
-  --cream: #FBF6EC;
-  --accent: #4A0D0D;
-  --accent-hover: #6B1A1A;
-  --gold: #C9A227;
+  --cream: #FAF7F2;
+  --mist: #F2F4F8;
+  --indigo: #1D2B64;
+  --accent: #1D2B64;
+  --accent-hover: #141E47;
+  --gold: #E3A72F;
 
   --display: "DM Serif Display", Georgia, serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
@@ -258,7 +262,7 @@ section + section { border-top: 1px solid var(--line); }
 .product.mini { border-top: 0; }
 
 /* Free guide email gate */
-.article-head .guide-cover img { aspect-ratio: auto; height: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 18px 40px rgba(74, 13, 13, .18); max-width: 340px; margin: 0 auto; }
+.article-head .guide-cover img { aspect-ratio: auto; height: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 18px 40px rgba(29, 43, 100, .14); max-width: 340px; margin: 0 auto; }
 @media (max-width: 860px) { .article-head .guide-cover img { max-width: 190px; } }
 .gate-done p { margin: 0 0 14px; }
 .waitlist-card .gate-done .wl-btn { text-align: center; }
@@ -271,7 +275,7 @@ section + section { border-top: 1px solid var(--line); }
 .prose .jobs-list li { border-top: 1px solid var(--line); padding: 16px 0 12px; margin: 0; }
 .jobs-list p { margin: 0 0 6px; }
 .job-meta { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.job-pay { color: var(--accent); background: #F6E7C1; padding: 1px 6px; border-radius: 4px; }
+.job-pay { color: var(--ink); background: var(--mist); padding: 1px 6px; border-radius: 4px; }
 .job-title { font-size: 1.12rem; }
 .job-links { font-size: .95rem; font-weight: 700; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .job-links a { text-decoration-color: var(--gold); }
@@ -300,3 +304,30 @@ section + section { border-top: 1px solid var(--line); }
 @media (max-width: 600px) {
   .story-photos { grid-template-columns: 1fr; }
 }
+
+/* Calm palette rules: indigo only for logo, headings, buttons, table headers and footer */
+a { color: var(--ink); text-decoration-color: var(--gold); }
+a:hover { color: var(--indigo); }
+h1, h2, h3 { color: var(--indigo); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--indigo); }
+.brand svg { display: block; width: 30px; height: 30px; flex: none; }
+.btn.sun { background: var(--gold); border-color: var(--gold); color: var(--indigo); }
+.btn.sun:hover { background: #D6981F; border-color: #D6981F; color: var(--indigo); }
+.btn.secondary { color: var(--indigo); border-color: var(--indigo); }
+.btn.secondary:hover { background: var(--indigo); color: #fff; }
+.redflag { border-left-color: var(--muted); }
+.cover, .cover.gold .t, .cover.red .t, .cover.leaf .t { color: var(--indigo); }
+.waitlist-card .wl-sub, .waitlist-card .wl-msg, .calc-row b, .calc-save b { color: var(--ink); }
+.calc-bar i { background: var(--muted); }
+.calc-bar i.calm { background: var(--line); }
+.pit .pit-num { color: var(--muted); }
+.assess-band { background: var(--mist); }
+.photo-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 28px; }
+.photo-strip figure { margin: 0; }
+.photo-strip img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+.photo-strip figcaption { font-size: .9rem; color: var(--muted); margin-top: 8px; }
+table th { background: var(--indigo); color: #fff; }
+.site-footer { background: var(--indigo); color: #D3D7E6; border-top: 0; }
+.site-footer strong, .site-footer a { color: #fff; }
+.site-footer a { text-decoration-color: var(--gold); }
+@media (max-width: 860px) { .photo-strip { grid-template-columns: 1fr 1fr; } }

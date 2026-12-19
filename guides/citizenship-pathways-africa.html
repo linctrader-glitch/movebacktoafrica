@@ -19,8 +19,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="theme-color" content="#1D2B64">
-<link rel="stylesheet" href="../styles.css?v=3eb2698e">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="../styles.css?v=b3702bd9">
 <style>
 /* Akwete look for this guide: indigo leads, gold is the accent only. */
 :root {
@@ -116,9 +116,31 @@ table.cp tbody tr:hover td, table.cp tbody tr:hover th { background: var(--indig
 .faq dt { font-weight: 700; color: var(--indigo); margin-top: 1em; }
 .toc strong { font-family: var(--display); color: var(--indigo); }
 
+/* Calm palette (Dec 2026): paper and mist lead; indigo for headings, buttons, table header; gold for the diamond and thin lines */
+:root { --ink: #23273A; --muted: #5C6175; --line: #E4E6EE; --indigo-tint: #F2F4F8; --gold-soft: #F2F4F8; }
+a { color: var(--ink); }
+a:hover { color: var(--indigo); }
+.cp-hero { background: #FAF7F2; color: var(--ink); border-bottom: 1px solid var(--line); }
+.cp-hero h1 { color: var(--indigo); }
+.cp-hero .lead { color: var(--muted); }
+.cp-hero .meta { color: var(--muted); }
+.cp-hero .diamond { width: 120px; right: 4%; top: 48px; opacity: .9; }
+.kick { color: var(--muted); }
+.cp-hero .btn, .close-cta .btn { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+.cp-hero .btn:hover, .close-cta .btn:hover { background: var(--indigo-deep); border-color: var(--indigo-deep); color: #fff; }
+.frame { background: var(--indigo-tint); color: var(--ink); border-left: 3px solid var(--gold); }
+.frame p:last-child { color: var(--indigo); }
+.person { border-top: 1px solid var(--line); }
+.warn { border-left: 3px solid var(--line); }
+.disclaimer { border: 1px solid var(--line); border-left: 3px solid var(--gold); background: #FAF7F2; }
+.close-cta { background: var(--indigo-tint); color: var(--ink); border-top: 3px solid var(--gold); }
+.close-cta h2 { color: var(--indigo); }
+.close-cta p { color: var(--muted); }
+.verify { border-color: var(--gold); background: #FFFFFF; }
+.draft-note { background: var(--indigo-tint); }
 @media (max-width: 860px) {
   .people { grid-template-columns: 1fr; }
-  .cp-hero .diamond { width: 90px; right: -24px; top: 14px; bottom: auto; opacity: .45; }
+  .cp-hero .diamond { width: 64px; right: 16px; top: 14px; bottom: auto; opacity: .9; }
   table.cp { min-width: 0; }
   table.cp thead { display: none; }
   table.cp, table.cp tbody, table.cp tr, table.cp th, table.cp td { display: block; width: 100%; }
