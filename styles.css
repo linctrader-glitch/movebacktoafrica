@@ -275,3 +275,28 @@ section + section { border-top: 1px solid var(--line); }
 .job-title { font-size: 1.12rem; }
 .job-links { font-size: .95rem; font-weight: 700; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .job-links a { text-decoration-color: var(--gold); }
+
+/* Homepage funnel (Dec 2026): Meet Ada, Place/Income/Test, assessment bands */
+.hero-note { margin-top: 12px; font-size: .98rem; color: var(--muted); }
+.meet .photo img { aspect-ratio: 1 / 1; }
+.pit-title { max-width: 24ch; }
+.pit-lead { max-width: 52ch; margin-bottom: 2em; }
+.pit .pit-num { font-family: var(--display); font-size: 2.4rem; line-height: 1; color: var(--gold); margin: 0 0 .2em; }
+.pit h3 { margin-top: 0; }
+.pit a { font-weight: 700; }
+.assess-band { background: var(--cream); }
+.assess-band .product.mini { align-items: center; }
+.story-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 1.6em 0; max-width: var(--measure); }
+.story-photos img { aspect-ratio: 3 / 4; }
+.place-income-test { display: grid; gap: 14px; margin: 1.2em 0 1.6em; }
+.place-income-test > div { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; }
+.place-income-test h3 { margin: 0 0 .3em; font-size: 1.2rem; }
+.place-income-test p { margin: 0 0 .4em; }
+.place-income-test p:last-child { margin: 0; }
+@media (max-width: 860px) {
+  .meet .split, .assess-band .split { gap: 32px; }
+  .meet .photo { max-width: 420px; order: 2; }
+}
+@media (max-width: 600px) {
+  .story-photos { grid-template-columns: 1fr; }
+}

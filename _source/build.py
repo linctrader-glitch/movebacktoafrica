@@ -409,11 +409,12 @@ def main():
             "guides/where-should-i-move-in-africa.html",
             "guides/moving-back-to-africa-questions-2026.html",
             "guides/trust-family-with-money-back-home.html",
-            "guides/how-will-i-earn-a-living-after-moving-back-to-africa.html", "jobs/"]
+            "guides/how-will-i-earn-a-living-after-moving-back-to-africa.html",
+            "guides/citizenship-pathways-africa.html", "jobs/"]
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
-            mod = jobdata["checked_on_iso"] if u == "jobs/" else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
+            mod = jobdata["checked_on_iso"] if u == "jobs/" else "2026-12-19" if u in ("", "about.html", "quiz.html", "guides/index.html", "guides/moving-back-to-africa-checklist.html", "guides/citizenship-pathways-africa.html") else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
             f.write(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{mod}</lastmod></url>\n")
         f.write("</urlset>\n")
     with open(os.path.join(OUT, "CNAME"), "w") as f:

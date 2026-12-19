@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Roots Assessment: Free 2-Minute Move-Back Readiness Quiz | Build With Ada</title>
-<meta name="description" content="Ten quick questions show what's holding you back from moving home or investing in Africa, and the order to fix it in. Free, under 2 minutes, instant results.">
+<title>How Ready Are You to Move Back to Africa? Free Roots Assessment | Build With Ada</title>
+<meta name="description" content="Answer 10 quick questions to see your biggest planning gap and what to work on first. Free, about two minutes, results on screen straight away.">
 <link rel="canonical" href="https://movebacktoafrica.com/quiz.html">
-<meta property="og:title" content="The Roots Assessment: find out what's stopping you from living the life of your dreams">
-<meta property="og:description" content="Ten quick questions show what's holding you back from moving home or investing in Africa, and the order to fix it in.">
+<meta property="og:title" content="How ready are you to move back to Africa? Take the free Roots Assessment">
+<meta property="og:description" content="Answer 10 quick questions to see your biggest planning gap and what to work on first.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://movebacktoafrica.com/quiz.html">
 <meta property="og:image" content="https://movebacktoafrica.com/img/share-home-v2.jpg">
@@ -84,6 +84,7 @@ label span{font-weight:400;color:var(--mute);font-size:14px}
 input[type=text],input[type=email]{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--green)}
+.why{max-width:520px;margin:0 0 18px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px}.why summary{cursor:pointer;font-weight:600}.why p{margin:8px 0 0;font-size:15px;color:var(--mute)}
 .err{color:var(--clay);font-size:14px;min-height:1em;margin:0}
 .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,40px);align-items:center}
 .big{font-size:clamp(72px,12vw,112px);color:var(--green)}
@@ -160,14 +161,14 @@ input[type=text],input[type=email]{font:inherit;font-size:16px;padding:12px 14px
     <section id="intro" class="hero">
       <a class="brand" href="index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#1D2B64"/><path d="M17 5 29 17 17 29 5 17Z" fill="#E3A72F"/><path d="M17 11 23 17 17 23 11 17Z" fill="#1D2B64"/><rect x="15.5" y="15.5" width="3" height="3" fill="#2E6B45"/></svg>Build With Ada</a>
       <div><span class="pill"><i></i>Free 2-minute Roots Assessment</span></div>
-      <h1>Find out what's stopping you from living the <mark>life of your dreams</mark></h1>
-      <p class="promise">Ten quick questions reveal <em>what's holding you back</em> from moving home or investing in Africa, and <b>the order to fix it in</b>, whether you're just dreaming or ready to book your ticket.</p>
+      <h1>How ready are you to <mark>move back to Africa?</mark></h1>
+      <p class="promise">Answer 10 quick questions to see <em>your biggest planning gap</em> and <b>what to work on first</b>.</p>
       <div class="video hide" id="video">
         <div class="vtag"><i></i>Watch this before you start</div>
         <div class="vbox" id="vbox"><div class="vph"><span class="play"></span><span>Ada's 60-second intro video goes here</span></div></div>
       </div>
       <button class="btn go" id="start">Start the assessment &nbsp;&rarr;</button>
-      <ul class="checks"><li>100% free</li><li>Under 2 minutes</li><li>Instant results</li></ul>
+      <ul class="checks"><li>100% free</li><li>Under 2 minutes</li><li>Results on screen</li></ul>
     </section>
 
     <section id="quiz" class="q hide" aria-live="polite">
@@ -183,13 +184,17 @@ input[type=text],input[type=email]{font:inherit;font-size:16px;padding:12px 14px
 
     <section id="contact" class="hide">
       <p class="step">Last step</p>
-      <h2 style="font-size:clamp(26px,3.6vw,34px);margin-bottom:8px">Where should we send your results?</h2>
-      <p class="hint">We review your answers before your free call so we can spend all 20 minutes on your plan.</p>
+      <h2 style="font-size:clamp(26px,3.6vw,34px);margin-bottom:8px">Your results are ready</h2>
+      <p class="hint" style="margin-bottom:10px">Add your name and email to see them. Your score, biggest gap and next step appear on the next screen straight away.</p>
+      <details class="why" open><summary>Why we ask for your name and email</summary>
+        <p>Your name lets us personalise your results. We save your email with your answers so that, if you choose to book a free call later, Ada can read your results first and you won't have to repeat them. Nothing is booked for you, and nobody will call you.</p>
+        <p>We won't add you to our email list unless you tick the optional box below. We never sell your details.</p>
+      </details>
       <form id="cform" novalidate>
         <label for="fname">First name<input type="text" id="fname" autocomplete="given-name" required></label>
         <label for="email">Email<input type="email" id="email" autocomplete="email" required></label>
         <label for="lives">Where do you live now? <span>Optional</span><input type="text" id="lives" autocomplete="country-name"></label>
-        <label class="check" for="ok"><input type="checkbox" id="ok"> Send me my results and emails from Build With Ada, and share my answers with the team so they can prepare for my call. Unsubscribe any time.</label>
+        <label class="check" for="ok"><input type="checkbox" id="ok"> <span style="color:inherit;font-size:inherit">Optional: send me occasional emails from Build With Ada with tips for moving back home. Unsubscribe any time.</span></label>
         <p class="err" id="ferr"></p>
         <div class="nav" style="margin:0"><button type="button" class="btn ghost" id="cback">Back</button><button class="btn gold" type="submit" id="csub">See my results</button></div>
       </form>
@@ -209,13 +214,13 @@ input[type=text],input[type=email]{font:inherit;font-size:16px;padding:12px 14px
       <div class="gapbox" id="gapbox"></div>
       <div class="order"><h2>Your order to fix it</h2><p class="hint" style="margin:0">Work from the top. Each root holds up the next, so fixing them in this order saves time and money.</p><ol id="order"></ol></div>
       <div class="cta">
-        <h2>Book your free 20-minute call</h2>
-        <p>We read your assessment before we meet. On the call we walk through your order to fix it and set your first three steps. No pressure, and no referrals to providers: we teach you how to check them yourself.</p>
+        <h2>Want help with your next step?</h2>
+        <p>Book a free 20-minute call with Ada. Pick a time that suits you, and Ada will read your assessment before you talk. Together you'll walk through your order to fix it and set your first three steps. No pressure, and no referrals to providers: you'll learn how to check them yourself.</p>
         <div class="acts">
-          <a class="btn gold" id="book" href="#" target="_blank" rel="noopener">Book my free call</a>
+          <a class="btn gold" id="book" href="#" target="_blank" rel="noopener">Book your free 20-minute call</a>
           <button class="btn ghost" id="copy" style="color:#FBF6EC;border-color:rgba(255,255,255,.35)">Copy my answers</button>
         </div>
-        <p class="note" id="copyNote">Paste your answers into the booking form so we can prepare.</p>
+        <p class="note" id="copyNote">If you book, you can paste your answers into the booking form.</p>
       </div>
       <div class="nav"><button class="btn ghost" id="redo">Retake the assessment</button></div>
     </section>
@@ -291,8 +296,7 @@ $("cform").addEventListener("submit",async e=>{
   const fname=$("fname").value.trim(),email=$("email").value.trim();
   if(!fname){$("ferr").textContent="Please add your first name.";$("fname").focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$("ferr").textContent="Please check your email address.";$("email").focus();return}
-  if(!$("ok").checked){$("ferr").textContent="Please tick the box so we can send your results and prepare for your call.";return}
-  who={fname,email,lives:$("lives").value.trim()};
+  who={fname,email,lives:$("lives").value.trim(),emails:$("ok").checked};
   $("csub").disabled=true;$("ferr").textContent="Working out your score...";
   try{await saveLead()}catch(err){console.error(err);$("ferr").textContent="Something went wrong saving your answers. Please try again.";$("csub").disabled=false;return}
   $("ferr").textContent="";$("csub").disabled=false;
@@ -308,7 +312,7 @@ async function saveLead(){
   const {getFirestore,collection,addDoc,serverTimestamp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
   const db=getFirestore(initializeApp(cfg));
   const {pcts,total,gi}=summary();
-  const base={name:who.fname.slice(0,80),email:who.email.slice(0,200),source:"roots-assessment",consent:true,page:location.pathname.slice(0,200),createdAt:serverTimestamp()};
+  const base={name:who.fname.slice(0,80),email:who.email.slice(0,200),source:who.emails?"roots-assessment-emails-ok":"roots-assessment",consent:true,page:location.pathname.slice(0,200),createdAt:serverTimestamp()};
   if(who.lives)base.city=who.lives.slice(0,60);
   const full=Object.assign({},base,{score:total,gap:AREAS[gi].name,areas:Object.fromEntries(AREAS.map((A,a)=>[A.k,pcts[a]])),answers:QS.map((q,n)=>(q.t+" "+(q.o[ans[n]]??"")).slice(0,300))});
   try{await addDoc(collection(db,"leads"),full)}
@@ -328,7 +332,7 @@ function results(){
   const G=AREAS[gi];
   const ord=AREAS.map((A,a)=>a).sort((x,y)=>pcts[x]-pcts[y]||x-y);
   $("order").innerHTML=ord.map((a,n)=>`<li class="${n===0?"first":""}"><div><b>${AREAS[a].name}</b>${AREAS[a].fix}</div><small>${pcts[a]}%</small></li>`).join("");
-  $("gapbox").innerHTML=`<p class="step">Your biggest gap</p><h2>${G.name}</h2><p>${G.gap}</p><p><b>${G.call}</b></p>`;
+  $("gapbox").innerHTML=`<p class="step">Your biggest gap</p><h2>${G.name}</h2><p>${G.gap}</p><p class="step" style="margin-top:14px">Your next step</p><p><b>${G.fix}</b></p>`;
   if(BOOK_URL.startsWith("https://")){$("book").href=BOOK_URL}else{$("book").removeAttribute("href");$("book").setAttribute("aria-disabled","true");$("book").textContent="Booking link coming soon"}
   draw=()=>drawTree(pcts,gi);
   show("results");drawRoots(-1);draw();
@@ -358,7 +362,7 @@ const ro=new ResizeObserver(()=>draw());ro.observe(fig);
 $("copy").onclick=async()=>{
   const pcts=AREAS.map((A,a)=>areaPct(a)),total=Math.round(pcts.reduce((s,p)=>s+p,0)/5),gi=pcts.indexOf(Math.min(...pcts));
   const txt=[`Roots Assessment: ${who.fname} (${who.email})${who.lives?", lives in "+who.lives:""}`,`Readiness: ${total}%. Biggest gap: ${AREAS[gi].name}`,...AREAS.map((A,a)=>`${A.name}: ${pcts[a]}%`),"",...QS.map((q,n)=>`${q.t} ${q.o[ans[n]]??"(no answer)"}`)].join("\n");
-  try{await navigator.clipboard.writeText(txt);$("copyNote").textContent="Copied. Paste it into the booking form."}catch(e){$("copyNote").textContent="Copy did not work here. Select your answers above and copy them by hand."}
+  try{await navigator.clipboard.writeText(txt);$("copyNote").textContent="Copied. If you book, paste it into the booking form."}catch(e){$("copyNote").textContent="Copy did not work here. Select your answers above and copy them by hand."}
 };
 $("redo").onclick=()=>{ans=Array(QS.length).fill(null);i=0;save();show("intro");drawRoots(-1)};
 if(VIDEO_URL.startsWith("https://")){$("video").classList.remove("hide");const f=document.createElement("iframe");f.src=VIDEO_URL;f.title="Intro from Ada";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;$("vbox").replaceChildren(f)}
