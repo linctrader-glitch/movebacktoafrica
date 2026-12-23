@@ -227,7 +227,7 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(OUT)
     shutil.copy(os.path.join(ROOT, "styles.css"), OUT)
-    for f in ("cost-calculator.js", "firebase-config.js", "waitlist.js", "email-check.js", "guide-gate.js"):
+    for f in ("cost-calculator.js", "firebase-config.js", "waitlist.js", "email-check.js", "guide-gate.js", "roots-cash-flow.js"):
         shutil.copy(os.path.join(ROOT, f), OUT)
     for f in ("favicon.svg", "favicon.ico", "apple-touch-icon.png", "icon-192.png", "icon-512.png"):
         shutil.copy(os.path.join(ROOT, f), OUT)
@@ -256,6 +256,9 @@ def main():
           "brand": {"@type": "Brand", "name": "Move Back to Africa"},
           "offers": {"@type": "Offer", "price": "37.00", "priceCurrency": "USD", "url": WORKBOOK,
                      "availability": "https://schema.org/InStock"}}, image="img/cover-move-back.jpg")
+    page("roots-cash-flow.html", "Roots Cash Flow: Earn in Dollars, Live in Africa | Live AI Training",
+         "A 2-week live training with Ada. Build your income offer and your own website with AI, no tech experience needed. Starts January 5, 2027. Join the free waitlist.",
+         read("roots-cash-flow.html"), "roots-cash-flow.html", image="img/share-roots-cash-flow.jpg")
     # The Roots Assessment: standalone audit-style quiz page (saves to Firestore leads, source "roots-assessment").
     shutil.copy(os.path.join(ROOT, "quiz.html"), OUT)
     # The calculator page is frozen during the Facebook ad test: same HTML and its own copy of the old stylesheet.
@@ -409,11 +412,11 @@ def main():
             "guides/moving-back-to-africa-questions-2026.html",
             "guides/trust-family-with-money-back-home.html",
             "guides/how-will-i-earn-a-living-after-moving-back-to-africa.html",
-            "guides/citizenship-pathways-africa.html", "jobs/"]
+            "guides/citizenship-pathways-africa.html", "roots-cash-flow.html", "jobs/"]
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
-            mod = jobdata["checked_on_iso"] if u == "jobs/" else "2026-12-19" if u in ("", "about.html", "quiz.html", "guides/index.html", "guides/moving-back-to-africa-checklist.html", "guides/citizenship-pathways-africa.html") else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
+            mod = jobdata["checked_on_iso"] if u == "jobs/" else "2026-12-23" if u in ("roots-cash-flow.html", "guides/how-will-i-earn-a-living-after-moving-back-to-africa.html") else "2026-12-19" if u in ("", "about.html", "quiz.html", "guides/index.html", "guides/moving-back-to-africa-checklist.html", "guides/citizenship-pathways-africa.html") else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
             f.write(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{mod}</lastmod></url>\n")
         f.write("</urlset>\n")
     with open(os.path.join(OUT, "CNAME"), "w") as f:

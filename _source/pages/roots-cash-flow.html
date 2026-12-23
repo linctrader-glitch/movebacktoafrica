@@ -1,0 +1,149 @@
+<style>
+.rcf-meta { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 30rem; }
+.rcf-meta li { display: grid; grid-template-columns: 7rem 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.rcf-meta b { color: var(--indigo); }
+.rcf-hero img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; width: 100%; height: auto; border-radius: var(--radius); }
+.rcf-days { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.rcf-days li { display: grid; grid-template-columns: 9rem 1fr; gap: 6px 28px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.rcf-days time { font-weight: 700; color: var(--indigo); }
+.rcf-days h3 { margin: 0 0 .25em; }
+.rcf-days p { margin: 0; }
+.rcf-price { font-family: var(--display); font-size: 3.4rem; line-height: 1; color: var(--indigo); margin: 0 0 .25em; }
+.rcf-join { background: var(--mist); }
+.rcf-form { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+.rcf-form form { display: grid; gap: 20px; }
+.rcf-form label.f, .rcf-form legend { display: block; font-weight: 700; margin-bottom: 6px; padding: 0; }
+.rcf-form .opt { font-weight: 400; color: var(--muted); }
+.rcf-form input[type=text], .rcf-form input[type=email] { width: 100%; padding: 13px 14px; border: 1px solid #A9AFC2; border-radius: 8px; font: inherit; font-size: 1.05rem; color: var(--ink); background: #fff; }
+.rcf-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.rcf-form .tick { display: flex; gap: 11px; align-items: flex-start; padding: 7px 0; cursor: pointer; }
+.rcf-form .tick input { width: 20px; height: 20px; margin: 5px 0 0; flex: none; accent-color: var(--indigo); }
+.rcf-form .btn { width: 100%; text-align: center; font-size: 1.08rem; padding: 15px 22px; }
+.rcf-form .btn:disabled { opacity: .7; cursor: wait; }
+.rcf-form .msg { margin: 0; font-weight: 700; color: #A32D2D; }
+.rcf-form .msg:empty { display: none; }
+.rcf-form .small { font-size: .95rem; color: var(--muted); margin: 0; }
+#join { scroll-margin-top: 16px; }
+@media (max-width: 860px) { .rcf-hero .photo { max-width: 420px; } }
+@media (max-width: 600px) {
+  .rcf-days li { grid-template-columns: 1fr; }
+  .rcf-form { padding: 24px 20px; }
+}
+</style>
+<section class="hero rcf-hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Roots Cash Flow: 2-week live training</p>
+      <h1>Earn in Dollars, Live in Africa</h1>
+      <p class="lead">Build your income offer and your own website with AI, live with me, before you make the move.</p>
+      <div class="actions"><a class="btn sun" href="#join">Join the free waitlist</a></div>
+      <ul class="rcf-meta">
+        <li><b>Starts</b><span>Tuesday, January 5, 2027</span></li>
+        <li><b>Where</b><span>Live online</span></li>
+        <li><b>Seats</b><span>10 in the first group</span></li>
+        <li><b>Price</b><span>$147 founding price</span></li>
+      </ul>
+    </div>
+    <figure class="photo"><img src="img/ada-offer.jpg" alt="Ada Eguzouwa in glasses and a white shirt, smiling over her laptop" width="1079" height="1457" fetchpriority="high"></figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="prose">
+      <h2 style="margin-top:0">&ldquo;I want to move back, but how will I earn?&rdquo;</h2>
+      <p>I hear this from most of the people who book a call with me. You have years of experience. What's missing is a clear offer, a place to send people, and a plan for finding your first customers.</p>
+      <p>That's what we'll work on together. You don't need any tech experience.</p>
+    </div>
+    <div>
+      <h3>You'll leave with</h3>
+      <ul class="checks">
+        <li>One clear offer, with a price and a person it's for</li>
+        <li>Your own website, live, with a booking or payment link</li>
+        <li>A list of 20 people to contact, and the messages to send them</li>
+        <li>The skill to update your website yourself</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What we'll do in two weeks</h2>
+    <ol class="rcf-days">
+      <li><time datetime="2027-01-05">Tue, January 5</time><div><h3>Choose your offer</h3><p>Turn what you already know into something people will pay for.</p></div></li>
+      <li><time datetime="2027-01-09">Sat, January 9</time><div><h3>Build your website</h3><p>Create your first draft with Claude, an AI assistant, by describing what you want.</p></div></li>
+      <li><time datetime="2027-01-12">Tue, January 12</time><div><h3>Launch it</h3><p>Put your site online and add your booking or payment link.</p></div></li>
+      <li><time datetime="2027-01-16">Sat, January 16</time><div><h3>Find your customers</h3><p>Make your list, write your messages and start reaching out.</p></div></li>
+      <li><time datetime="2027-01-19">Tue, January 19</time><div><h3>Show your website</h3><p>Present what you built to the group and choose your next step.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <h2>Founding price</h2>
+      <p class="rcf-price">$147</p>
+      <p>One payment. Joining the waitlist is free, and you pay only if you decide to take a seat.</p>
+    </div>
+    <div>
+      <h3>What's included</h3>
+      <ul class="checks">
+        <li>Four live classes of about 90 minutes, plus the showcase</li>
+        <li>Two extra help sessions, one each week</li>
+        <li>A private student group for lessons and questions</li>
+        <li>Feedback from me on your website</li>
+        <li>My workbook, How to Move Back to Africa</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="rcf-join" id="join">
+  <div class="wrap split">
+    <div class="prose">
+      <h2 style="margin-top:0">Join the waitlist</h2>
+      <p>People on the waitlist can book first, starting Monday, December 28. I'll email you the class times and the payment link.</p>
+      <p>Your answers help me choose class times that work and plan examples that fit you.</p>
+    </div>
+    <div class="rcf-form">
+      <form id="rcf" novalidate>
+        <div><label class="f" for="r-name">First name</label><input type="text" id="r-name" autocomplete="given-name" maxlength="80"></div>
+        <div><label class="f" for="r-email">Email</label><input type="email" id="r-email" autocomplete="email" maxlength="200"></div>
+        <div><label class="f" for="r-skill">What skill or experience could you earn from? <span class="opt">(optional)</span></label><input type="text" id="r-skill" maxlength="200" aria-describedby="r-skill-h"><p class="small" id="r-skill-h">&ldquo;Not sure yet&rdquo; is fine.</p></div>
+        <fieldset><legend>Which class times could work for you? <span class="opt">(optional)</span></legend>
+          <label class="tick"><input type="checkbox" name="t" value="Mornings"> Mornings</label>
+          <label class="tick"><input type="checkbox" name="t" value="Afternoons"> Afternoons</label>
+          <label class="tick"><input type="checkbox" name="t" value="Evenings"> Evenings</label>
+        </fieldset>
+        <div><label class="f" for="r-zone">Your city or time zone <span class="opt">(optional)</span></label><input type="text" id="r-zone" maxlength="60"></div>
+        <label class="tick"><input type="checkbox" id="r-ok"> <span>Yes, Ada can email me about Roots Cash Flow. I can unsubscribe anytime.</span></label>
+        <p class="msg" id="r-msg" role="alert"></p>
+        <button class="btn" type="submit" id="r-go">Join the free waitlist</button>
+      </form>
+      <div id="r-done" class="hidden" tabindex="-1">
+        <h3>You're on the waitlist</h3>
+        <p>Thank you. Look for my email on Monday, December 28, with the class times and your link to book a seat. Check your spam folder too.</p>
+        <p style="margin:0">While you wait, my <a href="https://theskillfinder.netlify.app/?utm_source=movebacktoafrica&amp;utm_medium=website&amp;utm_campaign=roots-cash-flow">free Skill Finder</a> can help you see which of your skills people pay for.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap prose">
+    <h2 style="margin-top:0">Common questions</h2>
+    <dl class="faq">
+      <dt>Do I need tech experience?</dt><dd>No. If you can write an email, you can follow along. We build step by step, and there are help sessions if you get stuck.</dd>
+      <dt>What do I need?</dt><dd>A laptop, good internet and a Claude account. You may need a paid Claude plan for a month, and your own web address costs extra if you want one. I'll send the exact list before we start.</dd>
+      <dt>What if I don't know what to sell?</dt><dd>That's what the first class is for. Bring your work history and the things people already ask you to help with.</dd>
+      <dt>Do I have to be moving to Africa soon?</dt><dd>No. It's a good time to start while you still have your income abroad.</dd>
+      <dt>Will I make money in two weeks?</dt><dd>I can't promise that. You'll have an offer, a website and a plan for reaching customers. What you earn depends on your offer and the work you put in afterwards.</dd>
+      <dt>What if the group doesn't fill?</dt><dd>I need six people to run it. If fewer than six book, I'll offer you a new date or a full refund.</dd>
+    </dl>
+    <p style="margin-top:2em"><a class="btn" href="#join">Join the free waitlist</a></p>
+  </div>
+</section>
+<script src="firebase-config.js"></script>
+<script type="module" src="roots-cash-flow.js?v=20261223"></script>

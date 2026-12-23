@@ -100,10 +100,12 @@ const TEMPLATES = [
     body: (l) => `Hi${l.name ? " " + l.name : ""},\n\nThank you for reaching out about working together${l.city ? ` on your plans for ${l.city}` : ""}. I'd love to hear more.\n\nCould you reply with 2 or 3 times that suit you this week for a 20-minute call on Zoom or WhatsApp, and your time zone? I'll confirm one straight away.\n\nBefore we talk, think about this: if everything went right, where would you be living or investing 2 years from now?` + SIGN },
   { label: "Free call invite", subject: () => "Want to talk through your move?",
     body: (l) => `Hi,\n\nIf you're serious about moving or investing back home${l.city ? ` in ${l.city}` : ""} and would rather not plan it alone, let's talk.\n\nI'm offering free 20-minute calls this month. We'll look at your goal, your timing and the mistakes that cost people the most, and you'll leave with a clear next step. Book here:\n${CONSULT}\n\nOr just reply with your question first.` + SIGN },
+  { label: "Roots Cash Flow invite", subject: () => "How will you earn when you move home?",
+    body: (l) => `Hi${l.name ? " " + l.name : ""},\n\nMany people tell me the same thing: "I want to move back, but how will I earn?" So I'm running a small live training to work on it together.\n\nIt's called Roots Cash Flow. In two weeks, you'll choose something you can sell, build your own website with AI, and plan how to reach your first customers. You don't need tech experience.\n\nWe start January 5, and there are 10 seats. The waitlist is free and gets to book first:\nhttps://movebacktoafrica.com/roots-cash-flow.html` + SIGN },
   { label: "Blank email", subject: () => "", body: () => "Hi,\n\n" + SIGN },
 ];
 const STATUSES = ["New", "Emailed", "Replied", "Bought workbook", "Booked consult", "Not interested"];
-const SOURCE_NAMES = { "cost-of-living-calculator": "Cost calculator", "africa-job-pay-guide": "Job pay guide", "earn-training-waitlist": "Earn waitlist", "work-with-ada": "Free call request", "roots-assessment": "Roots Assessment", "roots-assessment-emails-ok": "Roots Assessment (emails OK)" };
+const SOURCE_NAMES = { "cost-of-living-calculator": "Cost calculator", "africa-job-pay-guide": "Job pay guide", "earn-training-waitlist": "Earn waitlist", "roots-cash-flow-waitlist": "Roots Cash Flow waitlist", "work-with-ada": "Free call request", "roots-assessment": "Roots Assessment", "roots-assessment-emails-ok": "Roots Assessment (emails OK)" };
 let leads = [], src = "all", st = "all";
 
 $("go").onclick = async () => {
@@ -166,7 +168,7 @@ function render() {
     <div class="lead" data-id="${l.id}">
       <div class="top"><a href="mailto:${esc(l.email)}">${esc(l.email)}</a><span class="date">${l.at ? l.at.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : ""}</span></div>
       <div class="meta"><span class="tag">${esc(SOURCE_NAMES[l.source] || l.source || "")}</span>${l.name ? esc(l.name) + " · " : ""}${l.city ? esc(l.city) : ""}${l.lifestyle ? " · " + esc(l.lifestyle) : ""}${l.monthly ? " · $" + Number(l.monthly).toLocaleString() + "/mo" : ""}${typeof l.score === "number" ? " · " + l.score + "% ready · biggest gap: " + esc(l.gap || "") : ""}</div>
-      ${Array.isArray(l.answers) && l.answers.length ? `<details class="answers"><summary>Assessment answers</summary><ul>${l.answers.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
+      ${Array.isArray(l.answers) && l.answers.length ? `<details class="answers"><summary>${l.source === "roots-cash-flow-waitlist" ? "Waitlist answers" : "Assessment answers"}</summary><ul>${l.answers.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
       <div class="row">
         <select aria-label="Status">${STATUSES.map((s) => `<option${(l.status || "New") === s ? " selected" : ""}>${s}</option>`).join("")}</select>
         <input aria-label="Note" placeholder="Add a note" value="${esc(l.note || "")}" maxlength="500">
