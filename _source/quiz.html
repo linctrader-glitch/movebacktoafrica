@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Ready Are You to Move Back to Africa? Free Roots Assessment | Build With Ada</title>
-<meta name="description" content="Answer 10 quick questions to see your biggest planning gap and what to work on first. Free, about two minutes, results on screen straight away.">
+<meta name="description" content="Answer 6 quick questions to see your biggest planning gap and what to work on first. Free, about a minute, results on screen straight away.">
 <link rel="canonical" href="https://movebacktoafrica.com/quiz.html">
 <meta property="og:title" content="How ready are you to move back to Africa? Take the free Roots Assessment">
-<meta property="og:description" content="Answer 10 quick questions to see your biggest planning gap and what to work on first.">
+<meta property="og:description" content="Answer 6 quick questions to see your biggest planning gap and what to work on first.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://movebacktoafrica.com/quiz.html">
 <meta property="og:image" content="https://movebacktoafrica.com/img/share-home-v2.jpg">
@@ -64,12 +64,13 @@ main{padding-top:clamp(24px,4vw,40px)}
 .hint{color:var(--mute);margin:0 0 20px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;min-height:56px;cursor:pointer}
-.opt:hover{border-color:var(--green)}
+@media(hover:hover){.opt:hover{border-color:var(--green)}}
 .opt:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
 .opt[aria-pressed=true]{border-color:var(--green);background:var(--pick)}
 .opt[aria-pressed=true] .dot{border-color:var(--green);background:radial-gradient(circle,var(--green) 45%,transparent 50%)}
-:root[data-theme=dark] .opt[aria-pressed=true],:root[data-theme=dark] .opt:hover{border-color:var(--gold)}
+:root[data-theme=dark] .opt[aria-pressed=true]{border-color:var(--gold)}
+@media(hover:hover){:root[data-theme=dark] .opt:hover{border-color:var(--gold)}}
 .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 8px;flex-wrap:wrap}
 .btn{font:600 16px "Atkinson Hyperlegible",sans-serif;border-radius:999px;padding:13px 24px;min-height:48px;border:0;cursor:pointer;background:var(--green);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
 :root[data-theme=dark] .btn{background:#EEF0F6;color:#1D2B64}
@@ -160,15 +161,15 @@ input[type=text],input[type=email]{font:inherit;font-size:16px;padding:12px 14px
   <div class="wrap">
     <section id="intro" class="hero">
       <a class="brand" href="index.html" style="color:inherit;text-decoration:none"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="6" fill="#1D2B64"/><path d="M17 5 29 17 17 29 5 17Z" fill="#E3A72F"/><path d="M17 11 23 17 17 23 11 17Z" fill="#1D2B64"/></svg>Build With Ada</a>
-      <div><span class="pill"><i></i>Free 2-minute Roots Assessment</span></div>
+      <div><span class="pill"><i></i>Free 1-minute Roots Assessment</span></div>
       <h1>How ready are you to <mark>move back to Africa?</mark></h1>
-      <p class="promise">Answer 10 quick questions to see <em>your biggest planning gap</em> and <b>what to work on first</b>.</p>
+      <p class="promise">Answer 6 quick questions to see <em>your biggest planning gap</em> and <b>what to work on first</b>.</p>
       <div class="video hide" id="video">
         <div class="vtag"><i></i>Watch this before you start</div>
         <div class="vbox" id="vbox"><div class="vph"><span class="play"></span><span>Ada's 60-second intro video goes here</span></div></div>
       </div>
       <button class="btn go" id="start">Start the assessment &nbsp;&rarr;</button>
-      <ul class="checks"><li>100% free</li><li>Under 2 minutes</li><li>Results on screen</li></ul>
+      <ul class="checks"><li>100% free</li><li>About a minute</li><li>Results on screen</li></ul>
     </section>
 
     <section id="quiz" class="q hide" aria-live="polite">
@@ -213,9 +214,19 @@ input[type=text],input[type=email]{font:inherit;font-size:16px;padding:12px 14px
       <div class="rows" id="rows"></div>
       <div class="gapbox" id="gapbox"></div>
       <div class="order"><h2>Your order to fix it</h2><p class="hint" style="margin:0">Work from the top. Each root holds up the next, so fixing them in this order saves time and money.</p><ol id="order"></ol></div>
-      <div class="cta">
+      <div class="cta hide" id="cash">
+        <h2>Work on how you'll earn</h2>
+        <p>Roots Cash Flow is a 2-week live training with Ada. You'll choose something you can sell from the experience you already have, build your own website for it with AI, and plan how to reach your first customers. <span id="cashDate"></span>The waitlist is free.</p>
+        <div class="acts"><a class="btn gold" id="cashBtn" href="roots-cash-flow.html">See the training and join the waitlist</a></div>
+      </div>
+      <div class="cta hide" id="explore">
+        <h2>Take your time and explore</h2>
+        <p>Start with the free move-back checklist. It shows you what to think about first, before you spend any money.</p>
+        <div class="acts"><a class="btn gold" href="guides/moving-back-to-africa-checklist.html">Read the free checklist</a></div>
+      </div>
+      <div class="cta" id="callCard">
         <h2>Want help with your next step?</h2>
-        <p>Book a free 20-minute call with Ada. Pick a time that suits you, and Ada will read your assessment before you talk. Together you'll walk through your order to fix it and set your first three steps. No pressure, and no referrals to providers: you'll learn how to check them yourself.</p>
+        <p id="callText">Book a free 20-minute call with Ada. Pick a time that suits you, and Ada will read your assessment before you talk. Together you'll walk through your order to fix it and set your first three steps. No pressure, and no referrals to providers: you'll learn how to check them yourself.</p>
         <div class="acts">
           <a class="btn gold" id="book" href="#" target="_blank" rel="noopener">Book your free 20-minute call</a>
           <button class="btn ghost" id="copy">Copy my answers</button>
@@ -239,29 +250,26 @@ const AREAS = [
   {k:"country",fix:"Narrow to one country and test daily life there, in person or from home.",name:"Country choice",short:"Country",
    gap:"You have not settled where, or you are working from an old picture of daily life there.",
    call:"On your call we narrow your options and list what to check on a scouting trip or from home."},
-  {k:"money",fix:"Build a real budget with a buffer and a plan for income.",name:"Budget and money",short:"Money",
-   gap:"The numbers are not clear yet: what it costs, what you have, and how you will earn once there.",
+  {k:"money",fix:"Choose one way to earn and test it before you move, then build a budget with a buffer.",name:"Income and money",short:"Money",
+   gap:"You do not have a tested way to earn there yet. Without one, your savings carry the whole move.",
    call:"On your call we sketch a first budget with a buffer and look at how you will support yourself."},
   {k:"docs",fix:"Map your visa route and get every key document ready.",name:"Documents and visa",short:"Papers",
-   gap:"Your paperwork route is unclear. This is where most moves stall and where people get overcharged.",
+   gap:"Your paperwork route is not settled yet. This is where most moves stall and where people get overcharged.",
    call:"On your call we map the documents you need and the questions to ask before you pay anyone."},
-  {k:"mind",fix:"Get your people on side and build your checklist for vetting professionals.",name:"Mindset and support",short:"Support",
-   gap:"The plan is carrying doubt, little support around you, or no way to check who to trust.",
+  {k:"mind",fix:"Build a checklist for checking professionals before you pay anyone.",name:"Support and trust",short:"Support",
+   gap:"You need a stronger way to check who to trust. Choosing the wrong person can cost you money you worked years to save.",
    call:"On your call we name what is holding you back and start your checklist for vetting professionals."}
 ];
 const O = (a,b,c,d)=>[a,b,c,d];
 const QS = [
-  {a:0,t:"How clear is your goal?",h:"Moving home, investing from abroad, or both.",o:O("I am still exploring the idea","I know I want to move or invest, but the details are fuzzy","I know exactly what I want and why","My goal is written down with milestones")},
-  {a:0,t:"Do you have a target date?",o:O("No date yet, someday","A rough year","A target month or season","A date, with steps planned backward from it")},
+  {a:0,t:"Where are you in the move?",h:"Moving home, investing from abroad, or both.",o:O("Just dreaming for now","Planning, but it's more than a year away","Planning for the next 6 to 12 months","Ready within 3 months")},
   {a:1,t:"Have you chosen a country?",o:O("Not yet","I am torn between a few","One country, still deciding on the city or region","Country and city chosen")},
-  {a:1,t:"How well do you know daily life there today?",h:"Cost of living, safety, work, schools, healthcare.",o:O("Not well, I know it from family stories or years ago","Some things, from news and social media","Fairly well, I have researched the practical side","Very well, I have current, first-hand information")},
-  {a:2,t:"Do you know what the move or investment will cost?",o:O("No idea yet","A rough guess","An estimated budget","A detailed budget with a buffer")},
-  {a:2,t:"How much of that have you set aside?",o:O("Nothing yet","Some, less than a quarter","About half","Most or all of it, plus an emergency fund")},
+  {a:2,t:"How will you earn once you move?",o:O("I'm not sure yet","I have a skill, but no offer or clients","I have a plan, but I haven't tested it","I already have income I can take with me")},
   {a:3,t:"Do you know which visa, residency or citizenship route applies to you?",o:O("No","I have heard of a few options","I know my route and its requirements","I have started or finished the process")},
-  {a:3,t:"Are your key documents ready?",h:"Passport, birth certificate, marriage and degree certificates, records.",o:O("I am not sure what I need","Some are missing or expired","Most are ready","All are ready, with certified copies")},
-  {a:4,t:"How do you feel when you think about the move?",o:O("Mostly anxious or stuck","Excited but overwhelmed","Hopeful, with some doubts","Calm and committed")},
-  {a:4,t:"How would you check a lawyer, agent or builder before trusting them?",o:O("I would go with whoever is recommended","I would ask friends or family there","I would check some credentials","I have a checklist of questions and checks I use")}
+  {a:4,t:"How would you check a lawyer, agent or builder before trusting them?",o:O("I would go with whoever is recommended","I would ask friends or family there","I would check some credentials","I have a checklist of questions and checks I use")},
+  {a:null,label:"Your next step",t:"What would help you most right now?",h:"This doesn't change your score. It helps us show you the right next step.",o:O("A clear plan for the move","A way to earn from there","Both a plan and a way to earn","I'm just exploring for now")}
 ];
+const EARN_Q = QS.findIndex(q=>q.t==="How will you earn once you move?"), HELP_Q = QS.length-1;
 const $ = id=>document.getElementById(id);
 let ans = Array(QS.length).fill(null), i = 0, who = {};
 try{const s=JSON.parse(localStorage.getItem("roots-assess")||"null");if(s&&Array.isArray(s.ans)&&s.ans.length===QS.length){ans=s.ans;i=Math.min(s.i||0,QS.length-1)}}catch(e){}
@@ -275,7 +283,7 @@ function drawRoots(cur){$("roots").innerHTML=AREAS.map((A,a)=>`<div class="root$
 
 function renderQ(){
   const q=QS[i];
-  $("step").textContent=`Question ${i+1} of ${QS.length} · ${AREAS[q.a].name}`;
+  $("step").textContent=`Question ${i+1} of ${QS.length} · ${q.a===null?q.label:AREAS[q.a].name}`;
   $("qtext").textContent=q.t;
   $("qhint").textContent=q.h||"Choose the answer closest to where you are today.";
   $("opts").innerHTML=q.o.map((t,v)=>`<button class="opt" data-v="${v}" aria-pressed="${ans[i]===v}"><span class="dot"></span><span>${esc(t)}</span></button>`).join("");
@@ -334,8 +342,19 @@ function results(){
   $("order").innerHTML=ord.map((a,n)=>`<li class="${n===0?"first":""}"><div><b>${AREAS[a].name}</b>${AREAS[a].fix}</div><small>${pcts[a]}%</small></li>`).join("");
   $("gapbox").innerHTML=`<p class="step">Your biggest gap</p><h2>${G.name}</h2><p>${G.gap}</p><p class="step" style="margin-top:14px">Your next step</p><p><b>${G.fix}</b></p>`;
   if(BOOK_URL.startsWith("https://")){$("book").href=BOOK_URL}else{$("book").removeAttribute("href");$("book").setAttribute("aria-disabled","true");$("book").textContent="Booking link coming soon"}
+  offers();
   draw=()=>drawTree(pcts,gi);
   show("results");drawRoots(-1);draw();
+}
+
+// Shows the next step that fits their last answer: 0 plan, 1 earn, 2 both, 3 exploring.
+function offers(){
+  const help=ans[HELP_Q],noIncome=ans[EARN_Q]<=1;
+  const order=help===0?["callCard"]:help===1?["cash"]:help===2?["cash","callCard"]:noIncome?["explore","cash"]:["explore"];
+  const end=$("redo").parentNode;
+  for(const id of ["cash","explore","callCard"])$(id).classList.toggle("hide",!order.includes(id));
+  order.forEach((id,n)=>{end.before($(id));$(id).querySelector("a.btn").classList.toggle("ghost",n>0)});
+  $("cashDate").textContent=Date.now()<Date.UTC(2027,0,5)?"The first group starts January 5, with 10 seats. ":"";
 }
 
 const fig=$("treeFig"),svg=$("tree");
@@ -343,19 +362,17 @@ function drawTree(p,gi){
   const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
   const gy=H*.42,cx=W/2,col="#8A90A6";
   const angs=[-62,-32,0,32,62],maxL=Math.min(H-gy-28,W*.42);
-  let roots="",labels="";
+  let roots="";
   p.forEach((v,a)=>{
     const L=Math.max(18,maxL*v/100),r=angs[a]*Math.PI/180,ex=cx+Math.sin(r)*L*(W<420?1.1:1.5),ey=gy+Math.cos(r)*L;
     const c=a===gi?"#1D2B64":"#A9AEC0",w=a===gi?5:3+v/30;
     roots+=`<path d="M${cx},${gy} Q${cx+(ex-cx)*.25},${gy+(ey-gy)*.75} ${ex},${ey}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="${a===gi?6:4}" fill="${c}"/>`;
-    const lx=Math.min(W-8,Math.max(8,ex)),anchor=ex<cx-10?"start":ex>cx+10?"end":"middle";
-    labels+=`<text x="${anchor==="start"?Math.max(8,ex-4):anchor==="end"?Math.min(W-8,ex+4):lx}" y="${Math.min(H-8,ey+20)}" text-anchor="${anchor}">${AREAS[a].short} ${v}%</text>`;
   });
   const cr=Math.min(W*.2,gy*.42);
   svg.innerHTML=`<rect x="0" y="0" width="${W}" height="${gy}" fill="var(--bg)"/><rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="var(--soil)"/><line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="#E3A72F" stroke-width="1.5"/>`+
   `<rect x="${cx-9}" y="${gy-cr*1.1}" width="18" height="${cr*1.1+2}" rx="4" fill="#A9AEC0"/>`+
   `<circle cx="${cx-cr*.55}" cy="${gy-cr*1.25}" r="${cr*.7}" fill="${col}" opacity=".85"/><circle cx="${cx+cr*.55}" cy="${gy-cr*1.3}" r="${cr*.72}" fill="${col}" opacity=".85"/><circle cx="${cx}" cy="${gy-cr*1.75}" r="${cr*.8}" fill="${col}"/><circle cx="${cx-cr*.2}" cy="${gy-cr*1.95}" r="${cr*.3}" fill="#C9CEDD" opacity=".7"/><circle cx="${cx+cr*.45}" cy="${gy-cr*1.5}" r="${cr*.12}" fill="var(--gold)"/><circle cx="${cx-cr*.6}" cy="${gy-cr*1.1}" r="${cr*.1}" fill="var(--gold)"/>`+
-  roots+labels;
+  roots;
 }
 const ro=new ResizeObserver(()=>draw());ro.observe(fig);
 
