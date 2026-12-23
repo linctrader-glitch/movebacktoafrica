@@ -403,7 +403,7 @@ def main():
                "Many single women live safely and comfortably in Africa. Choose a city with a low travel advisory, start in a secure building, use a driver you trust, find a community early and do a 2 to 3 month trial stay before you move for good."),
               ("Why are Rubavu, Port Harcourt, Kampala and Jinja at the bottom?",
                "Each scores 1 for safety right now. Rubavu sits on the Congo border, where the U.S. advises against all travel within 10 km. The rest of Rivers State around Port Harcourt is U.S. Level 4. Uganda has been Level 4 since May 2026 because of Ebola, even though its outbreak ended in July. These can change, so check the official advisories."),
-          ], "img/city-aerial.jpg", date="2026-12-14")
+          ], "img/city-aerial.jpg", date="2026-12-23")
 
     # Job board + free email-gated checklist. Short URL for live streams: movebacktoafrica.com/jobs
     board, jobdata = job_board()
@@ -427,7 +427,7 @@ def main():
     with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for u in urls:
-            mod = jobdata["checked_on_iso"] if u == "jobs/" else "2026-12-14" if u.startswith("guides/safest") else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
+            mod = jobdata["checked_on_iso"] if u == "jobs/" else "2026-12-23" if u.startswith("guides/safest") else "2026-11-27" if u == "cost-of-living-in-africa.html" else "2026-11-24" if u in ("guides/index.html",) or u.startswith(("guides/how", "guides/are", "guides/where", "guides/moving-back-to-africa-questions", "guides/trust-family")) else "2026-11-22"
             f.write(f"  <url><loc>{DOMAIN}/{u}</loc><lastmod>{mod}</lastmod></url>\n")
         f.write("</urlset>\n")
     with open(os.path.join(OUT, "CNAME"), "w") as f:
